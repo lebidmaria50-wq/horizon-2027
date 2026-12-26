@@ -357,8 +357,33 @@ footer .btn{min-height:40px;font-size:14px}
 .mcal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:820px){.mcal{grid-template-columns:minmax(0,1fr)}}
 .mcal .cal button{display:grid;place-items:center;align-content:center;gap:3px;opacity:1;position:relative}
-.mcal .cal button.pl::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.tc{position:absolute;top:4px;right:6px;font-size:10px;font-weight:800;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.tc.ok{color:var(--green)}
+.mcal .cd{flex-wrap:wrap;justify-content:center;max-width:90%;gap:3px}
+.mcal .cd i.hc{width:7px;height:7px;background:color-mix(in srgb,var(--c) 28%,transparent)!important;box-shadow:none}
+.mcal .cd i.hc.full{background:var(--c)!important}
+.mcal .cd i.hc.mini{background:transparent!important;box-shadow:inset 0 0 0 2px var(--c)}
+.mcal .cd i.hc.miss{background:var(--accent)!important}
+.mcal .cd i.hc.none{background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent)}
+.legend i.lk{width:9px;height:9px;border-radius:50%}
+.hfil{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.hfil button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+.hfil button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.hfil button[aria-pressed="true"]{background:var(--blue2);border-color:var(--blue);color:var(--blue)}
 .plan .row{justify-content:space-between}
+.pt{flex:none;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--blue);background:var(--blue2);border-radius:6px;padding:2px 6px;line-height:1.4}
+.pt.soft{color:var(--mute);background:var(--soft)}
+.agrow{display:flex;align-items:center;gap:9px;min-height:32px;padding:2px 4px;font-size:14px;line-height:1.35;color:var(--mute)}
+.agi{flex:none;width:18px;display:grid;place-items:center}.agi svg{width:15px;height:15px}.agi .dot{margin:0}
+.agt{flex:1;min-width:0;color:var(--ink)}
+.agk{flex:none;font-size:11px;color:var(--mute)}
+.agall{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding:4px 4px 6px}.agall svg{width:15px;height:15px;flex:none}
+.agh{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em;text-transform:uppercase;margin:10px 4px 2px}
+.pledrow{flex-wrap:wrap;gap:6px;padding:6px;background:var(--soft);margin:2px 0}
+.pledrow .msin[data-pledit]{flex:1 1 100%}
+.pll{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.pledrow .pll .msin{width:auto;min-width:0}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
 .mcal .cal button.idle,.mcal .cal button.fut{color:var(--mute)}
 .mcal .cal button.all{background:var(--green2);color:var(--green)}
 .mcal .cal button.sel{box-shadow:inset 0 0 0 3px var(--blue)}
@@ -484,7 +509,7 @@ details.more summary .mute{font-weight:500}
     <button class="btn ghost" id="dlBk" type="button">Download backup</button>
     <button class="btn ghost" id="copyBk" type="button">Copy backup</button>
     <button class="btn ghost" id="restoreBk" type="button">Restore from backup</button>
-    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · day plans</span>
+    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · times + habit colours</span>
   </div>
 </footer>
 
@@ -665,6 +690,7 @@ const I = {
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
   left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
@@ -1028,9 +1054,8 @@ function calCard(){
   const c = loadDay(tk) || {};
   let body;
   if (c.state === 'ok') {
-    const h = busyHours(tk, c.evs), list = c.evs.filter(e => e.all || +e.f > Date.now()).slice(0, 5);
-    body = `<div class="busy"><b>${h.toFixed(h % 1 ? 1 : 0)} h</b><span class="mute small">of events today · ${c.evs.length} in total</span></div>
-      ${list.length ? `<div class="evs">${list.map(evRow).join('')}</div>` : `<p class="mute small" style="margin-top:8px">Nothing else on your calendar today.</p>`}
+    const h = busyHours(tk, c.evs);
+    body = `<div class="busy"><b>${h.toFixed(h % 1 ? 1 : 0)} h</b><span class="mute small">of events today · ${c.evs.length} in total · shown in Today’s plan</span></div>
       ${c.partial ? `<p class="mute small" style="margin-top:6px">Some calendars couldn’t be read.</p>` : ''}`;
   } else if (c.state === 'err') body = `<p class="small" style="margin-top:8px">${esc(c.msg)}</p>${c.signin ? `<button class="btn" type="button" id="acctIn" style="margin-top:10px">Sign in with Google</button>` : c.retry ? `<button class="btn" type="button" id="calRetry" style="margin-top:10px">Try again</button>` : ''}`;
   else body = `<p class="mute small" style="margin-top:8px">Reading today’s calendar…</p>`;
@@ -1053,6 +1078,7 @@ function dayCal(k, act){
   if (!calOn()) return '';
   const wasMissed = k < tk && act.some(h => missed(h, k));
   const c = loadDay(k) || {};
+  if (c.state === 'ok' && !wasMissed) return '';
   const body = c.state === 'ok' ? (c.evs.length ? c.evs.slice(0, 8).map(evRow).join('') + (c.evs.length > 8 ? `<p class="mute small">and ${c.evs.length - 8} more</p>` : '') : '<p class="mute small">Your calendar was empty that day.</p>')
     : c.state === 'err' ? `<p class="small">${esc(c.msg)}</p>` : '<p class="mute small">Reading your calendar…</p>';
   const busy = c.state === 'ok' ? ` · ${busyHours(k, c.evs).toFixed(1)} h busy` : '';
@@ -1368,17 +1394,20 @@ function vMonth(){
   const head = `<div class="head"><div><h2>${MONTHS[m]}</h2><p class="mute">One habit, at least 30 days. Tap a day on the calendar to log it.</p></div>
   <div class="row">${calStatus()}<button class="btn pri" type="button" id="addHabit">${I.plus}Add habit</button></div></div>
   <div class="pills" role="group" aria-label="Month">${pills}</div>`;
-  const one = hs.length === 1;
+  if (ui.calH && !hs.some(h => h.id === ui.calH)) ui.calH = null;
+  const hv = ui.calH ? hs.filter(h => h.id === ui.calH) : hs, one = hv.length === 1;
   const off = (new Date(Y, m, 1).getDay() + 6) % 7;
   const cells = [...Array(off)].map(() => '<span></span>');
   for (let d = 1; d <= daysIn(Y, m); d++) {
-    const k = `${key}-${pad(d)}`, act = hs.filter(h => active(h, k));
+    const k = `${key}-${pad(d)}`, act = hv.filter(h => active(h, k));
     const cls = h => st(h, k) || (k < tk ? 'none' : '');
     const all = act.length && act.every(h => good(st(h, k)));
     const look = one ? (act.length ? cls(act[0]) : 'idle') : (all ? 'all' : '');
-    const dots = !one && act.length ? `<span class="cd">${act.map(h => `<i class="${cls(h)}"></i>`).join('')}</span>` : '';
-    const pl = ((S.days[k] || {}).items || []).length;
-    cells.push(`<button type="button" class="${look} ${k === tk ? 'today' : ''} ${k === ui.day ? 'sel' : ''} ${k > tk ? 'fut' : ''} ${pl ? 'pl' : ''}" data-pick="${k}" aria-pressed="${k === ui.day}" aria-label="${d} ${MONTHS[m]}">${d}${dots}</button>`);
+    const dots = !one && act.length ? `<span class="cd">${act.map(h => `<i class="hc ${cls(h)}" style="--c:${col(h.color)}"></i>`).join('')}</span>` : '';
+    const its = (S.days[k] || {}).items || [], pl = its.length, pd = its.filter(x => x.done).length;
+    const SW = {full:'done', mini:'mini', miss:'missed', none:'not logged', '':'to do'};
+    const tip = [fmt(P(k), {weekday:'short', day:'numeric', month:'short'}), ...act.map(h => `${h.name || 'Habit'}: ${SW[cls(h)] || 'to do'}`), pl ? `${pl - pd} of ${pl} task${pl > 1 ? 's' : ''} left` : ''].filter(Boolean).join('\n');
+    cells.push(`<button type="button" class="${look} ${k === tk ? 'today' : ''} ${k === ui.day ? 'sel' : ''} ${k > tk ? 'fut' : ''}" data-pick="${k}" aria-pressed="${k === ui.day}" aria-label="${esc(tip.replace(/\n/g, ', '))}" title="${esc(tip)}">${pl ? `<b class="tc ${pd === pl ? 'ok' : ''}">${pd === pl ? '✓' : pl - pd}</b>` : ''}${d}${dots}</button>`);
   }
   const tot = {full:0, mini:0, miss:0, days:0};
   hs.forEach(h => { const r = statsIn(h, a, b); tot.full += r.full; tot.mini += r.mini; tot.miss += r.miss; tot.days += r.days; });
@@ -1388,7 +1417,9 @@ function vMonth(){
   <section class="card mcal" style="margin-top:18px">
     <div>
       <div class="cal" aria-label="${MONTHS[m]} calendar">${DOW.map(d => `<span class="dw">${d.slice(0, 2)}</span>`).join('')}${cells.join('')}</div>
-      <div class="legend"><span><i class="full"></i>Full</span><span><i style="background:var(--blue)"></i>Mini</span><span><i style="background:var(--accent)"></i>Missed</span><span><i style="box-shadow:inset 0 0 0 2px var(--accent)"></i>Not logged</span></div>
+      ${hs.length > 1 ? `<div class="hfil" role="group" aria-label="Show habits"><button type="button" data-calh="" aria-pressed="${!ui.calH}">All</button>${hs.map(h => `<button type="button" data-calh="${esc(h.id)}" aria-pressed="${ui.calH === h.id}"><i style="--c:${col(h.color)}"></i>${esc(h.name || 'Habit')}</button>`).join('')}</div>` : ''}
+      <div class="legend">${one ? `<span><i class="full"></i>Full</span><span><i style="background:var(--blue)"></i>Mini</span><span><i style="background:var(--accent)"></i>Missed</span><span><i style="box-shadow:inset 0 0 0 2px var(--accent)"></i>Not logged</span>`
+        : `<span><i class="lk" style="background:var(--ink)"></i>Done</span><span><i class="lk" style="box-shadow:inset 0 0 0 2px var(--ink)"></i>Mini</span><span><i class="lk" style="background:color-mix(in srgb,var(--ink) 25%,transparent)"></i>To do</span><span><i class="lk" style="background:var(--accent)"></i>Missed</span>`}<span><b class="tc" style="position:static">3</b>tasks left</span></div>
     </div>
     <div>${dayPanel(ui.day, hs)}
       ${hs.length ? '' : `<div class="alert" style="margin-top:14px"><p><b>No habit for ${MONTHS[m]} yet.</b> Pick one that fixes the biggest risk from your Q${qOf(m)+1} premortem.</p><button class="btn pri" type="button" id="addHabit2">${I.plus}Add habit</button></div>`}
@@ -1398,18 +1429,51 @@ function vMonth(){
   ${CLIENT_ID ? `<div class="card autocal" style="margin-top:18px"><button class="toggle" type="button" id="autoCal" aria-pressed="${!!(me().autoCal && calOn())}"><span class="sw"></span>Auto-add habits to Google Calendar</button><p class="small mute" style="margin-top:8px">${me().autoCal && calOn() ? 'On. Every habit becomes a private, repeating event at its own time and days (set them under Edit habit). Renaming, changing or deleting a habit updates the calendar too.' : me().autoCal ? 'Sign in with Google to keep your calendar in sync.' : 'Off. Turn it on and each habit is added for you, from its start until its end date (or the end of 2027).'}</p></div>` : ''}
   <div class="stack" style="margin-top:18px">${hs.map(h => habitRow(h, m, q)).join('')}</div>`;
 }
+const t24 = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const okT = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v || '');
+function dayExtras(k){
+  const out = {all: [], rows: []}; const dow = (P(k).getDay() + 6) % 7, shown = new Set();
+  for (const h of Object.values(S.habits)) {
+    if (!h || !(h.name || '').trim() || !active(h, k) || !hDays(h).includes(dow)) continue;
+    const auto = me().autoCal && calOn() && !h.calOff;
+    if (!okT(h.calTime) && !auto) continue;
+    const s0 = st(h, k);
+    out.rows.push({time: okT(h.calTime) ? h.calTime : '20:00', html: `<span class="agi"><span class="dot" style="--c:${col(h.color)}"></span></span><span class="agt">${esc(h.name)}</span><span class="agk">${s0 === 'full' ? 'done' : s0 === 'mini' ? 'mini' : 'habit'}</span>`});
+    shown.add('Habit: ' + h.name.trim());
+  }
+  const c = calOn() ? loadDay(k) : null;
+  if (c && c.state === 'ok') {
+    const a = P(k);
+    for (const e of c.evs) {
+      if (shown.has(e.t)) continue;
+      if (e.all) { out.all.push(e.t); continue; }
+      const s0 = +e.s < +a ? a : e.s;
+      out.rows.push({time: t24(s0), html: `<span class="agi">${I.cal}</span><span class="agt">${esc(e.t)} <span class="mute">– ${esc(+e.f >= +add(a, 1) ? 'next day' : t24(e.f))}</span></span><span class="agk">calendar</span>`});
+    }
+  }
+  return out;
+}
 function planList(k, title){
   const items = (S.days[k] || {}).items || [];
   const done = items.filter(x => x.done).length;
+  const ex = dayExtras(k), un = items.filter(x => !okT(x.time));
+  const row = (x, i, list) => {
+    const key = k + '|' + x.id;
+    if (ui.plEdit === key) return `<div class="msrow pledrow" data-plrow="${esc(key)}"><input class="msin" data-pledit="${esc(key)}" value="${esc(x.t)}" maxlength="160" autocomplete="off" aria-label="Task"><label class="pll">Time<input type="time" class="msin" data-plt value="${esc(okT(x.time) ? x.time : '')}"></label><label class="pll">Day<input type="date" class="msin" data-pld value="${k}" min="${Y - 1}-01-01" max="${Y + 1}-12-31"></label><button type="button" class="btn sm pri" data-plsave="${esc(key)}">Save</button><button type="button" class="btn sm ghost" data-plcancel>Cancel</button></div>`;
+    const timed = okT(x.time), j = timed ? -1 : list.indexOf(x);
+    return `<div class="msrow ${x.done ? 'done' : ''}"><label><input type="checkbox" data-pl="${esc(key)}" ${x.done ? 'checked' : ''}>${timed ? `<b class="pt">${x.time}</b>` : ''}<span>${esc(x.t)}</span></label><span class="msb">${timed ? '' : `<button type="button" data-plmove="${esc(key)}|-1" aria-label="Move up" title="Move up" ${j === 0 ? 'disabled' : ''}>${I.up}</button><button type="button" data-plmove="${esc(key)}|1" aria-label="Move down" title="Move down" ${j === list.length - 1 ? 'disabled' : ''}>${I.down}</button>`}<button type="button" data-pltom="${esc(key)}" aria-label="Move to the next day" title="Move to the next day">${I.right}</button><button type="button" data-pled="${esc(key)}" aria-label="Edit: text, time or day" title="Edit text, time or day">${I.edit}</button><button type="button" data-delpl="${esc(key)}" aria-label="Remove task" title="Remove">${I.x}</button></span></div>`;
+  };
+  const tl = [...items.filter(x => okT(x.time)).map(x => ({time: x.time, x})), ...ex.rows].sort((a, b) => a.time.localeCompare(b.time) || (a.x ? 1 : -1));
+  const tlHtml = tl.map(r => r.x ? row(r.x) : `<div class="agrow"><b class="pt soft">${r.time}</b>${r.html}</div>`).join('');
   return `<div class="plan"><div class="row" style="margin:14px 0 4px"><b class="small">${title || 'Plan for this day'}</b>${items.length ? `<span class="small mute">${done}/${items.length} done</span>` : ''}</div>
-    <div class="ms">${items.map((x, i) => ui.plEdit === k + '|' + x.id
-      ? `<div class="msrow"><input class="msin" data-pledit="${k}|${esc(x.id)}" value="${esc(x.t)}" maxlength="160" autocomplete="off" aria-label="Edit task"></div>`
-      : `<div class="msrow ${x.done ? 'done' : ''}"><label><input type="checkbox" data-pl="${k}|${esc(x.id)}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}</span></label><span class="msb"><button type="button" data-plmove="${k}|${esc(x.id)}|-1" aria-label="Move up" title="Move up" ${i === 0 ? 'disabled' : ''}>${I.up}</button><button type="button" data-plmove="${k}|${esc(x.id)}|1" aria-label="Move down" title="Move down" ${i === items.length - 1 ? 'disabled' : ''}>${I.down}</button><button type="button" data-pled="${k}|${esc(x.id)}" aria-label="Edit task" title="Edit">${I.edit}</button><button type="button" data-delpl="${k}|${esc(x.id)}" aria-label="Remove task" title="Remove">${I.x}</button></span></div>`).join('')}</div>
-    <div class="addrow gms" style="margin-top:6px"><input data-addpl="${k}" placeholder="Add a task, or paste a list" maxlength="160" autocomplete="off" aria-label="New task"></div></div>`;
+    ${ex.all.length ? `<div class="agall">${I.cal}<span>${ex.all.map(esc).join(' · ')}</span></div>` : ''}
+    <div class="ms">${tlHtml}${tl.length && un.length ? '<div class="agh">Any time</div>' : ''}${un.map((x, i) => row(x, i, un)).join('')}</div>
+    <div class="addrow gms" style="margin-top:6px"><input data-addpl="${k}" placeholder="Add a task, e.g. 18:00 Gym, or paste a list" maxlength="160" autocomplete="off" aria-label="New task. Start with a time like 18:00 to schedule it."></div></div>`;
 }
 const dayDoc = k => clone(S.days[k] || {id: k, items: []});
 function addPlan(k, lines){
-  const d = dayDoc(k); d.id = k; d.items = [...(d.items || []), ...lines.map(t => ({id: uid(), t, done: false}))];
+  const d = dayDoc(k); d.id = k; d.items = [...(d.items || []), ...lines.map(t => { const m = t.match(/^(\d{1,2})[:.](\d{2})\s*(?:[-–—]\s*)?(\S.*)$/), tm = m && `${pad(+m[1])}:${m[2]}`;
+    return okT(tm) ? {id: uid(), t: m[3], time: tm, done: false} : {id: uid(), t, done: false}; })];
   if (put('days', d, true)) { render(); const n = V.querySelector(`[data-addpl="${CSS.escape(k)}"]`); if (n) n.focus(); }
 }
 function dayPanel(k, hs){
@@ -1718,9 +1782,13 @@ V.addEventListener('click', e => {
   if (d.editgoal) { openGoal(d.editgoal); return; }
   if (d.delgoal) { removeWithUndo('goals', d.delgoal, 'Goal card'); return; }
   if (d.fund) { const g = clone(S.goals[d.fund]); g.funded = !g.funded; put('goals', g); return; }
-  if (d.plmove) { const [k, iid, dir] = d.plmove.split('|'); const x = dayDoc(k); const a = x.items || [], i = a.findIndex(m => m.id === iid), j = i + +dir; if (i < 0 || j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; put('days', x); return; }
+  if (d.plmove) { const [k, iid, dir] = d.plmove.split('|'); const x = dayDoc(k); const a = x.items || [], idx = a.map((m, i) => i).filter(i => !okT(a[i].time)), p = idx.findIndex(i => a[i].id === iid), q = p + +dir; if (p < 0 || q < 0 || q >= idx.length) return; [a[idx[p]], a[idx[q]]] = [a[idx[q]], a[idx[p]]]; put('days', x); return; }
+  if (d.pltom) { const [k, iid] = d.pltom.split('|'); movePl(k, iid, K(add(P(k), 1))); return; }
+  if (d.plsave) { savePl(d.plsave, true); return; }
+  if (t.dataset.plcancel !== undefined) { const r = t.closest('[data-plrow]'); if (r) savePl(r.dataset.plrow, false); return; }
   if (d.pled) { ui.plEdit = d.pled; render(); const el = V.querySelector(`[data-pledit="${CSS.escape(d.pled)}"]`); if (el) { el.focus(); el.select(); } return; }
   if (d.delpl) { const [k, iid] = d.delpl.split('|'); const x = dayDoc(k); x.items = (x.items || []).filter(m => m.id !== iid); put('days', x); return; }
+  if (d.calh !== undefined) { ui.calH = d.calh || null; render(); return; }
   if (d.gmove) { const [gid, dir] = d.gmove.split('|'); const g0 = S.goals[gid]; if (!g0) return;
     const grp = Object.values(S.goals).filter(x => !!x.funded === !!g0.funded).sort(gSort); const i = grp.findIndex(x => x.id === gid), j = i + +dir; if (i < 0 || j < 0 || j >= grp.length) return;
     [grp[i], grp[j]] = [grp[j], grp[i]]; grp.forEach((x, k) => { if (x.ord !== k) { const c = clone(x); c.ord = k; put('goals', c, true); } }); render();
@@ -1751,13 +1819,26 @@ function saveMs(el, keep){
   if (keep && m && v && v !== m.t) { m.t = v; put('goals', g, true); }
   render();
 }
-function savePl(el, keep){
-  const key = el.dataset.pledit; if (ui.plEdit !== key) return; ui.plEdit = null;
-  const [k, iid] = key.split('|'), v = el.value.trim(), x = dayDoc(k), m = (x.items || []).find(y => y.id === iid);
-  if (keep && m && v && v !== m.t) { m.t = v; put('days', x, true); }
+function movePl(k, iid, nk, patch){
+  if (!nk || !/^\d{4}-\d\d-\d\d$/.test(nk)) return false;
+  const a = dayDoc(k), m = (a.items || []).find(y => y.id === iid); if (!m) return false;
+  Object.assign(m, patch || {});
+  if (nk === k) { put('days', a, true); return true; }
+  a.items = a.items.filter(y => y.id !== iid); put('days', a, true);
+  const b = dayDoc(nk); b.id = nk; b.items = [...(b.items || []), m]; put('days', b, true);
+  render(); toast(`Moved to ${fmt(P(nk), {weekday:'short', day:'numeric', month:'short'})}`, 'Undo', () => { const b2 = dayDoc(nk); b2.items = (b2.items || []).filter(y => y.id !== iid); put('days', b2, true); const a2 = dayDoc(k); a2.id = k; a2.items = [...(a2.items || []), m]; put('days', a2); });
+  return true;
+}
+function savePl(key, keep){
+  if (ui.plEdit !== key) return; const r = V.querySelector(`[data-plrow="${CSS.escape(key)}"]`); ui.plEdit = null;
+  if (keep && r) {
+    const [k, iid] = key.split('|'), v = r.querySelector('[data-pledit]').value.trim(), tm = r.querySelector('[data-plt]').value, nk = r.querySelector('[data-pld]').value || k;
+    const patch = {time: okT(tm) ? tm : ''}; if (v) patch.t = v;
+    if (movePl(k, iid, nk, patch) && nk !== k) return;
+  }
   render();
 }
-V.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.msedit) saveMs(e.target, true); if (e.target.dataset && e.target.dataset.pledit) savePl(e.target, true); });
+V.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.msedit) saveMs(e.target, true); const pr = e.target.closest && e.target.closest('[data-plrow]'); if (pr && !(e.relatedTarget && pr.contains(e.relatedTarget))) savePl(pr.dataset.plrow, true); });
 V.addEventListener('paste', e => {
   const el = e.target; if (!el.dataset || !(el.dataset.addms || el.dataset.addpl)) return;
   const t = ((e.clipboardData || window.clipboardData) || {getData: () => ''}).getData('text') || '';
@@ -1773,7 +1854,7 @@ V.addEventListener('paste', e => {
 });
 V.addEventListener('keydown', e => {
   if (e.target.dataset && e.target.dataset.msedit && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); saveMs(e.target, e.key === 'Enter'); return; }
-  if (e.target.dataset && e.target.dataset.pledit && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); savePl(e.target, e.key === 'Enter'); return; }
+  { const pr = e.target.closest && e.target.closest('[data-plrow]'); if (pr && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); savePl(pr.dataset.plrow, e.key === 'Enter'); return; } }
   if (e.key === 'Enter' && e.target.dataset && e.target.dataset.addpl) { e.preventDefault(); const v = e.target.value.trim(); if (v) addPlan(e.target.dataset.addpl, [v]); return; }
   if (e.key !== 'Enter') return;
   const el = e.target;

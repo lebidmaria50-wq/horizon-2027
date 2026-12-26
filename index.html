@@ -521,7 +521,7 @@ details.more summary .mute{font-weight:500}
     <button class="btn ghost" id="dlBk" type="button">Download backup</button>
     <button class="btn ghost" id="copyBk" type="button">Copy backup</button>
     <button class="btn ghost" id="restoreBk" type="button">Restore from backup</button>
-    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · full version shown</span>
+    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · mini reminder</span>
   </div>
 </footer>
 
@@ -1450,7 +1450,7 @@ function dayExtras(k){
   for (const h of hs) {
     const auto = me().autoCal && calOn() && !h.calOff, timed = okT(h.calTime) || auto;
     const s0 = st(h, k), fut = k > tk;
-    const html = `<label class="hpl"><input type="checkbox" data-hpl="${esc(h.id)}|${k}" ${good(s0) ? 'checked' : ''} ${fut ? 'disabled' : ''} aria-label="${esc(h.name)} done"><span class="dot" style="--c:${col(h.color)}"></span><span class="agt">${esc(h.name)}${k === tk && isRough() ? (h.mini ? ` <span class="small hmini">· mini today: ${esc(h.mini)}</span>` : '') : (h.full ? ` <span class="mute small">· ${esc(h.full)}</span>` : '')}</span></label>${fut ? '<span class="agk">habit</span>' : `<span class="hseg"><button type="button" data-setday="${esc(h.id)}|${k}|mini" aria-pressed="${s0 === 'mini'}" class="mi">mini</button><button type="button" data-setday="${esc(h.id)}|${k}|miss" aria-pressed="${s0 === 'miss'}" class="ms">missed</button></span>`}`;
+    const html = `<label class="hpl"><input type="checkbox" data-hpl="${esc(h.id)}|${k}" ${good(s0) ? 'checked' : ''} ${fut ? 'disabled' : ''} aria-label="${esc(h.name)} done"><span class="dot" style="--c:${col(h.color)}"></span><span class="agt">${esc(h.name)}${(s0 === 'mini' || (k === tk && isRough())) && h.mini ? ` <span class="small hmini">· mini${s0 === 'mini' ? '' : ' today'}: ${esc(h.mini)}</span>` : (h.full ? ` <span class="mute small">· ${esc(h.full)}</span>` : '')}</span></label>${fut ? '<span class="agk">habit</span>' : `<span class="hseg"><button type="button" data-setday="${esc(h.id)}|${k}|mini" aria-pressed="${s0 === 'mini'}" class="mi" title="${esc(h.mini ? 'Mini: ' + h.mini : 'Mini version')}" aria-label="Mini: ${esc(h.mini || 'small version')}">mini</button><button type="button" data-setday="${esc(h.id)}|${k}|miss" aria-pressed="${s0 === 'miss'}" class="ms">missed</button></span>`}`;
     if (timed) out.rows.push({time: okT(h.calTime) ? h.calTime : '20:00', html}); else out.hab.push(html);
     shown.add('Habit: ' + h.name.trim());
   }

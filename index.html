@@ -355,7 +355,9 @@ footer .btn{min-height:40px;font-size:14px}
 /* month: one calendar */
 .mcal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:820px){.mcal{grid-template-columns:minmax(0,1fr)}}
-.mcal .cal button{display:grid;place-items:center;align-content:center;gap:3px;opacity:1}
+.mcal .cal button{display:grid;place-items:center;align-content:center;gap:3px;opacity:1;position:relative}
+.mcal .cal button.pl::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.plan .row{justify-content:space-between}
 .mcal .cal button.idle,.mcal .cal button.fut{color:var(--mute)}
 .mcal .cal button.all{background:var(--green2);color:var(--green)}
 .mcal .cal button.sel{box-shadow:inset 0 0 0 3px var(--blue)}
@@ -609,7 +611,7 @@ const COLORS = ['#0b9467','#1f63e6','#0b8a92','#0ea5e9','#d99a00','#e8582a'];
 const LV = {easy:'Easy', hard:'Hard', impossible:'Impossible'};
 const KINDS = {internal:'Internal', behavioural:'Behavioural', external:'External'};
 const CAUSES = ['Too much work','Right path, needs time','Habit too big','Forgot','Got sick or tired'];
-const COLS = ['goals','habits','quarters','reviews','settings'];
+const COLS = ['goals','habits','quarters','reviews','settings','days'];
 const CURS = ['EUR','USD','GBP','UAH','PLN','CHF','CAD','AUD','SEK','JPY','INR'];
 const MILE = [7, 14, 30, 66, 100, 200, 365];
 const QUOTES = [
@@ -667,7 +669,7 @@ const CLIENT_ID = '969680308564-bgave7tihlg4q0m5eshcmo93l2f85oi1.apps.googleuser
 const SCOPES = 'openid email https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly';
 const FILE = 'horizon-2027.json';
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const S = {goals:{}, habits:{}, quarters:{}, reviews:{}, settings:{}};
+const S = {goals:{}, habits:{}, quarters:{}, reviews:{}, settings:{}, days:{}};
 let dead = {};
 let assets = null;
 const calCache = {};
@@ -845,7 +847,7 @@ setInterval(() => { if (token && ready && !document.hidden) sync(); }, 120000);
 async function init(){
   render();
   const d = await lget('state');
-  if (d && typeof d === 'object') { for (const c of COLS) S[c] = d[c] || {}; dead = d._dead || {}; }
+  if (d && typeof d === 'object') { for (const c of COLS) S[c] = (d[c] && typeof d[c] === 'object') ? d[c] : {}; dead = d._dead || {}; }
   dirty = !!(await lget('dirty'));
   ready = true; render(); renderAcct();
   setSync(false, CLIENT_ID ? 'Saved on this device. Sign in with Google to sync.' : 'Saved on this device');
@@ -1184,7 +1186,7 @@ function vToday(){
     <button class="toggle" type="button" id="rough" aria-pressed="${rough}"><span class="sw"></span>Rough day: shrink, don’t skip</button>
   </div>
   <div class="grid">
-    <div class="stack">${banners.join('')}${roughHint(rough)}${rough ? `<div class="alert"><p><b>Mini versions only today.</b> On a bad day, cheap dopamine wins. Do the small version you defined while rested, and keep scrolling out of reach.</p></div>` : ''}${cards}
+    <div class="stack"><div class="card">${planList(tk, "Today's plan")}</div>${banners.join('')}${roughHint(rough)}${rough ? `<div class="alert"><p><b>Mini versions only today.</b> On a bad day, cheap dopamine wins. Do the small version you defined while rested, and keep scrolling out of reach.</p></div>` : ''}${cards}
       <div class="card"><div class="row"><h3>Plan checklist</h3><span class="sp"></span><span class="chip">${esc(before ? 'Before 2027' : MONTHS[mi])}</span></div><div style="margin-top:8px">${checklist(qi, mi)}</div></div>
       <div class="card"><div class="row"><h3>Funded goals</h3><span class="sp"></span><a class="btn ghost" href="#year">All cards</a></div><div style="margin-top:6px">${goalList()}</div></div>
     </div>
@@ -1314,7 +1316,8 @@ function vMonth(){
     const all = act.length && act.every(h => good(st(h, k)));
     const look = one ? (act.length ? cls(act[0]) : 'idle') : (all ? 'all' : '');
     const dots = !one && act.length ? `<span class="cd">${act.map(h => `<i class="${cls(h)}"></i>`).join('')}</span>` : '';
-    cells.push(`<button type="button" class="${look} ${k === tk ? 'today' : ''} ${k === ui.day ? 'sel' : ''} ${k > tk ? 'fut' : ''}" data-pick="${k}" aria-pressed="${k === ui.day}" aria-label="${d} ${MONTHS[m]}">${d}${dots}</button>`);
+    const pl = ((S.days[k] || {}).items || []).length;
+    cells.push(`<button type="button" class="${look} ${k === tk ? 'today' : ''} ${k === ui.day ? 'sel' : ''} ${k > tk ? 'fut' : ''} ${pl ? 'pl' : ''}" data-pick="${k}" aria-pressed="${k === ui.day}" aria-label="${d} ${MONTHS[m]}">${d}${dots}</button>`);
   }
   const tot = {full:0, mini:0, miss:0, days:0};
   hs.forEach(h => { const r = statsIn(h, a, b); tot.full += r.full; tot.mini += r.mini; tot.miss += r.miss; tot.days += r.days; });
@@ -1333,6 +1336,20 @@ function vMonth(){
   </section>
   <div class="stack" style="margin-top:18px">${hs.map(h => habitRow(h, m, q)).join('')}</div>`;
 }
+function planList(k, title){
+  const items = (S.days[k] || {}).items || [];
+  const done = items.filter(x => x.done).length;
+  return `<div class="plan"><div class="row" style="margin:14px 0 4px"><b class="small">${title || 'Plan for this day'}</b>${items.length ? `<span class="small mute">${done}/${items.length} done</span>` : ''}</div>
+    <div class="ms">${items.map((x, i) => ui.plEdit === k + '|' + x.id
+      ? `<div class="msrow"><input class="msin" data-pledit="${k}|${esc(x.id)}" value="${esc(x.t)}" maxlength="160" autocomplete="off" aria-label="Edit task"></div>`
+      : `<div class="msrow ${x.done ? 'done' : ''}"><label><input type="checkbox" data-pl="${k}|${esc(x.id)}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}</span></label><span class="msb"><button type="button" data-plmove="${k}|${esc(x.id)}|-1" aria-label="Move up" title="Move up" ${i === 0 ? 'disabled' : ''}>${I.up}</button><button type="button" data-plmove="${k}|${esc(x.id)}|1" aria-label="Move down" title="Move down" ${i === items.length - 1 ? 'disabled' : ''}>${I.down}</button><button type="button" data-pled="${k}|${esc(x.id)}" aria-label="Edit task" title="Edit">${I.edit}</button><button type="button" data-delpl="${k}|${esc(x.id)}" aria-label="Remove task" title="Remove">${I.x}</button></span></div>`).join('')}</div>
+    <div class="addrow gms" style="margin-top:6px"><input data-addpl="${k}" placeholder="Add a task, or paste a list" maxlength="160" autocomplete="off" aria-label="New task"></div></div>`;
+}
+const dayDoc = k => clone(S.days[k] || {id: k, items: []});
+function addPlan(k, lines){
+  const d = dayDoc(k); d.id = k; d.items = [...(d.items || []), ...lines.map(t => ({id: uid(), t, done: false}))];
+  if (put('days', d, true)) { render(); const n = V.querySelector(`[data-addpl="${CSS.escape(k)}"]`); if (n) n.focus(); }
+}
 function dayPanel(k, hs){
   const act = hs.filter(h => active(h, k)), fut = k > tk;
   const title = fmt(P(k), {weekday:'long', day:'numeric', month:'long'});
@@ -1341,7 +1358,7 @@ function dayPanel(k, hs){
   else if (fut) body = `<p class="mute">You can log this day when it comes.</p>`;
   else body = act.map(h => { const s = st(h, k); return `<div class="dprow"><div class="row"><span class="dot" style="--c:${col(h.color)}"></span><b>${esc(h.name || 'Untitled habit')}</b></div>
     <div class="seg" role="group" aria-label="Log ${esc(h.name || 'habit')}">${[['full','Full'],['mini','Mini'],['miss','Missed']].map(([v, l]) => `<button type="button" data-setday="${esc(h.id)}|${k}|${v}" data-s="${v}" aria-pressed="${s === v}">${l}</button>`).join('')}</div></div>`; }).join('');
-  return `<h3>${esc(title)}${k === tk ? ' <span class="chip">Today</span>' : ''}</h3><div style="margin-top:8px">${body}</div>${dayCal(k, act)}`;
+  return `<h3>${esc(title)}${k === tk ? ' <span class="chip">Today</span>' : ''}</h3><div style="margin-top:8px">${body}</div>${planList(k)}${dayCal(k, act)}`;
 }
 function habitRow(h, m, q){
   const c = col(h.color), tot = goodTotal(h), id = esc(h.id);
@@ -1629,6 +1646,9 @@ V.addEventListener('click', e => {
   if (d.editgoal) { openGoal(d.editgoal); return; }
   if (d.delgoal) { removeWithUndo('goals', d.delgoal, 'Goal card'); return; }
   if (d.fund) { const g = clone(S.goals[d.fund]); g.funded = !g.funded; put('goals', g); return; }
+  if (d.plmove) { const [k, iid, dir] = d.plmove.split('|'); const x = dayDoc(k); const a = x.items || [], i = a.findIndex(m => m.id === iid), j = i + +dir; if (i < 0 || j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; put('days', x); return; }
+  if (d.pled) { ui.plEdit = d.pled; render(); const el = V.querySelector(`[data-pledit="${CSS.escape(d.pled)}"]`); if (el) { el.focus(); el.select(); } return; }
+  if (d.delpl) { const [k, iid] = d.delpl.split('|'); const x = dayDoc(k); x.items = (x.items || []).filter(m => m.id !== iid); put('days', x); return; }
   if (d.msmove) { const [gid, mid, dir] = d.msmove.split('|'); const g = clone(S.goals[gid]); const a = g.ms || [], i = a.findIndex(m => m.id === mid), j = i + +dir; if (i < 0 || j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; ui.open.add('g|' + gid); put('goals', g); requestAnimationFrame(() => { const b = V.querySelector(`[data-msmove="${CSS.escape(gid + '|' + mid + '|' + dir)}"]`); if (b && !b.disabled) b.focus(); }); return; }
   if (d.msed) { ui.msEdit = d.msed; ui.open.add('g|' + d.msed.split('|')[0]); render(); const el = V.querySelector(`[data-msedit="${CSS.escape(d.msed)}"]`); if (el) { el.focus(); el.select(); } return; }
   if (d.delms) { const [gid, mid] = d.delms.split('|'); const g = clone(S.goals[gid]); g.ms = (g.ms || []).filter(m => m.id !== mid); put('goals', g); return; }
@@ -1637,6 +1657,9 @@ V.addEventListener('change', e => {
   const el = e.target, d = el.dataset;
   if (d.ms) { const [gid, mid] = d.ms.split('|'); const g = clone(S.goals[gid]); const m = (g.ms || []).find(x => x.id === mid); if (m) m.done = el.checked; put('goals', g);
     if (m && m.done) { if (g.ms.every(x => x.done)) { confetti(220); toast(`Every milestone done: ${g.what}`); } else { confetti(70); toast('Milestone done: ' + m.t); } }
+    return; }
+  if (d.pl) { const [k, iid] = d.pl.split('|'); const x = dayDoc(k); const m = (x.items || []).find(y => y.id === iid); if (m) m.done = el.checked; put('days', x);
+    if (m && m.done && x.items.every(y => y.done)) { confetti(120); toast('Everything planned for this day is done!'); }
     return; }
   if (d.hcolor) { const h = clone(S.habits[d.hcolor]); h.color = el.value; put('habits', h); return; }
   if (d.hstart) { if (!el.value) return; const h = clone(S.habits[d.hstart]); h.start = el.value; put('habits', h, true); return; }
@@ -1649,14 +1672,21 @@ function saveMs(el, keep){
   if (keep && m && v && v !== m.t) { m.t = v; put('goals', g, true); }
   render();
 }
-V.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.msedit) saveMs(e.target, true); });
+function savePl(el, keep){
+  const key = el.dataset.pledit; if (ui.plEdit !== key) return; ui.plEdit = null;
+  const [k, iid] = key.split('|'), v = el.value.trim(), x = dayDoc(k), m = (x.items || []).find(y => y.id === iid);
+  if (keep && m && v && v !== m.t) { m.t = v; put('days', x, true); }
+  render();
+}
+V.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.msedit) saveMs(e.target, true); if (e.target.dataset && e.target.dataset.pledit) savePl(e.target, true); });
 V.addEventListener('paste', e => {
-  const el = e.target; if (!el.dataset || !el.dataset.addms) return;
+  const el = e.target; if (!el.dataset || !(el.dataset.addms || el.dataset.addpl)) return;
   const t = ((e.clipboardData || window.clipboardData) || {getData: () => ''}).getData('text') || '';
   if (!/[\r\n]/.test(t.trim())) return;
   e.preventDefault();
   const lines = t.split(/\r?\n/).map(l => l.replace(/^\s*(?:\d+\s*[.)]|[-*•–—✅☐□]|\[\s?[xX]?\])\s*/, '').trim()).filter(Boolean).map(l => l.slice(0, 160));
   if (!lines.length) return;
+  if (el.dataset.addpl) { el.value = ''; addPlan(el.dataset.addpl, lines); toast(`Added ${lines.length} task${lines.length > 1 ? 's' : ''}`); return; }
   const gid = el.dataset.addms, g = clone(S.goals[gid]);
   g.ms = [...(g.ms || []), ...lines.map(x => ({id: uid(), t: x, done: false}))];
   ui.open.add('g|' + gid);
@@ -1664,6 +1694,8 @@ V.addEventListener('paste', e => {
 });
 V.addEventListener('keydown', e => {
   if (e.target.dataset && e.target.dataset.msedit && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); saveMs(e.target, e.key === 'Enter'); return; }
+  if (e.target.dataset && e.target.dataset.pledit && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); savePl(e.target, e.key === 'Enter'); return; }
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.addpl) { e.preventDefault(); const v = e.target.value.trim(); if (v) addPlan(e.target.dataset.addpl, [v]); return; }
   if (e.key !== 'Enter') return;
   const el = e.target;
   if (el.dataset.addms) { e.preventDefault(); const v = el.value.trim(); if (!v) return; const gid = el.dataset.addms; const g = clone(S.goals[gid]); g.ms = [...(g.ms || []), {id: uid(), t: v, done: false}]; if (put('goals', g, true)) { render(); const n = V.querySelector(`[data-addms="${CSS.escape(gid)}"]`); if (n) n.focus(); } }

@@ -377,6 +377,17 @@ footer .btn{min-height:40px;font-size:14px}
 .agi{flex:none;width:18px;display:grid;place-items:center}.agi svg{width:15px;height:15px}.agi .dot{margin:0}
 .agt{flex:1;min-width:0;color:var(--ink)}
 .agk{flex:none;font-size:11px;color:var(--mute)}
+.agk.full{color:var(--green)}.agk.mini{color:var(--blue)}.agk.miss{color:var(--accent)}
+.hpl{display:flex;align-items:center;gap:9px;flex:1;min-width:0;cursor:pointer}
+.hpl input{flex:none;width:18px;height:18px;min-height:0;margin:0}
+.hpl input:disabled{opacity:.5;cursor:default}
+.hpl .dot{flex:none;margin:0}
+.hseg{display:flex;gap:2px;flex:none}
+@media(max-width:600px){.hpl .agt .mute{display:none}.agrow:has(.hseg){flex-wrap:wrap;row-gap:0}.agrow .hpl{flex:1 1 100%}.agrow .hseg{margin:-4px 0 4px 46px}}
+.hseg button{border:0;background:none;color:var(--mute);font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;cursor:pointer;min-height:0}
+.hseg button:hover{background:var(--soft);color:var(--ink)}
+.hseg button.mi[aria-pressed="true"]{background:var(--blue2);color:var(--blue)}
+.hseg button.ms[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
 .agall{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding:4px 4px 6px}.agall svg{width:15px;height:15px;flex:none}
 .agh{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.05em;text-transform:uppercase;margin:10px 4px 2px}
 .pledrow{flex-wrap:wrap;gap:6px;padding:6px;background:var(--soft);margin:2px 0}
@@ -509,7 +520,7 @@ details.more summary .mute{font-weight:500}
     <button class="btn ghost" id="dlBk" type="button">Download backup</button>
     <button class="btn ghost" id="copyBk" type="button">Copy backup</button>
     <button class="btn ghost" id="restoreBk" type="button">Restore from backup</button>
-    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · times + habit colours</span>
+    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · one list per day</span>
   </div>
 </footer>
 
@@ -1403,7 +1414,7 @@ function vMonth(){
     const cls = h => st(h, k) || (k < tk ? 'none' : '');
     const all = act.length && act.every(h => good(st(h, k)));
     const look = one ? (act.length ? cls(act[0]) : 'idle') : (all ? 'all' : '');
-    const dots = !one && act.length ? `<span class="cd">${act.map(h => `<i class="hc ${cls(h)}" style="--c:${col(h.color)}"></i>`).join('')}</span>` : '';
+    const dots = act.length ? `<span class="cd">${act.map(h => `<i class="hc ${cls(h)}" style="--c:${col(h.color)}"></i>`).join('')}</span>` : '';
     const its = (S.days[k] || {}).items || [], pl = its.length, pd = its.filter(x => x.done).length;
     const SW = {full:'done', mini:'mini', miss:'missed', none:'not logged', '':'to do'};
     const tip = [fmt(P(k), {weekday:'short', day:'numeric', month:'short'}), ...act.map(h => `${h.name || 'Habit'}: ${SW[cls(h)] || 'to do'}`), pl ? `${pl - pd} of ${pl} task${pl > 1 ? 's' : ''} left` : ''].filter(Boolean).join('\n');
@@ -1423,6 +1434,7 @@ function vMonth(){
     </div>
     <div>${dayPanel(ui.day, hs)}
       ${hs.length ? '' : `<div class="alert" style="margin-top:14px"><p><b>No habit for ${MONTHS[m]} yet.</b> Pick one that fixes the biggest risk from your Q${qOf(m)+1} premortem.</p><button class="btn pri" type="button" id="addHabit2">${I.plus}Add habit</button></div>`}
+      <p class="small mute" style="margin:22px 0 -4px" ${hs.length ? '' : 'hidden'}><b>${MONTHS[m]} so far</b> · all habits together</p>
       <div class="kpis" ${hs.length ? '' : 'hidden'}><div class="kpi g"><b>${tot.full}</b><span>full</span></div><div class="kpi b"><b>${tot.mini}</b><span>mini</span></div><div class="kpi o"><b>${tot.miss}</b><span>missed</span></div><div class="kpi"><b>${Math.round(rate*100)}%</b><span>kept</span></div></div>
     </div>
   </section>
@@ -1432,13 +1444,13 @@ function vMonth(){
 const t24 = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const okT = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v || '');
 function dayExtras(k){
-  const out = {all: [], rows: []}; const dow = (P(k).getDay() + 6) % 7, shown = new Set();
-  for (const h of Object.values(S.habits)) {
-    if (!h || !(h.name || '').trim() || !active(h, k) || !hDays(h).includes(dow)) continue;
-    const auto = me().autoCal && calOn() && !h.calOff;
-    if (!okT(h.calTime) && !auto) continue;
-    const s0 = st(h, k);
-    out.rows.push({time: okT(h.calTime) ? h.calTime : '20:00', html: `<span class="agi"><span class="dot" style="--c:${col(h.color)}"></span></span><span class="agt">${esc(h.name)}</span><span class="agk">${s0 === 'full' ? 'done' : s0 === 'mini' ? 'mini' : 'habit'}</span>`});
+  const out = {all: [], rows: [], hab: []}; const dow = (P(k).getDay() + 6) % 7, shown = new Set();
+  const hs = Object.values(S.habits).filter(h => h && (h.name || '').trim() && active(h, k) && hDays(h).includes(dow)).sort((a, b) => (a.created || 0) - (b.created || 0));
+  for (const h of hs) {
+    const auto = me().autoCal && calOn() && !h.calOff, timed = okT(h.calTime) || auto;
+    const s0 = st(h, k), fut = k > tk;
+    const html = `<label class="hpl"><input type="checkbox" data-hpl="${esc(h.id)}|${k}" ${good(s0) ? 'checked' : ''} ${fut ? 'disabled' : ''} aria-label="${esc(h.name)} done"><span class="dot" style="--c:${col(h.color)}"></span><span class="agt">${esc(h.name)}${h.mini ? ` <span class="mute small">· mini: ${esc(h.mini)}</span>` : ''}</span></label>${fut ? '<span class="agk">habit</span>' : `<span class="hseg"><button type="button" data-setday="${esc(h.id)}|${k}|mini" aria-pressed="${s0 === 'mini'}" class="mi">mini</button><button type="button" data-setday="${esc(h.id)}|${k}|miss" aria-pressed="${s0 === 'miss'}" class="ms">missed</button></span>`}`;
+    if (timed) out.rows.push({time: okT(h.calTime) ? h.calTime : '20:00', html}); else out.hab.push(html);
     shown.add('Habit: ' + h.name.trim());
   }
   const c = calOn() ? loadDay(k) : null;
@@ -1465,9 +1477,10 @@ function planList(k, title){
   };
   const tl = [...items.filter(x => okT(x.time)).map(x => ({time: x.time, x})), ...ex.rows].sort((a, b) => a.time.localeCompare(b.time) || (a.x ? 1 : -1));
   const tlHtml = tl.map(r => r.x ? row(r.x) : `<div class="agrow"><b class="pt soft">${r.time}</b>${r.html}</div>`).join('');
+  const habHtml = ex.hab.length ? `<div class="agh">Habits${k > tk ? ' · tick them on the day' : ''}</div>${ex.hab.map(hh => `<div class="agrow">${hh}</div>`).join('')}${tl.length || un.length ? '<div class="agh">Plan</div>' : ''}` : '';
   return `<div class="plan"><div class="row" style="margin:14px 0 4px"><b class="small">${title || 'Plan for this day'}</b>${items.length ? `<span class="small mute">${done}/${items.length} done</span>` : ''}</div>
     ${ex.all.length ? `<div class="agall">${I.cal}<span>${ex.all.map(esc).join(' · ')}</span></div>` : ''}
-    <div class="ms">${tlHtml}${tl.length && un.length ? '<div class="agh">Any time</div>' : ''}${un.map((x, i) => row(x, i, un)).join('')}</div>
+    <div class="ms">${habHtml}${tlHtml}${tl.length && un.length ? '<div class="agh">Any time</div>' : ''}${un.map((x, i) => row(x, i, un)).join('')}</div>
     <div class="addrow gms" style="margin-top:6px"><input data-addpl="${k}" placeholder="Add a task, e.g. 18:00 Gym, or paste a list" maxlength="160" autocomplete="off" aria-label="New task. Start with a time like 18:00 to schedule it."></div></div>`;
 }
 const dayDoc = k => clone(S.days[k] || {id: k, items: []});
@@ -1484,7 +1497,7 @@ function dayPanel(k, hs){
   else if (fut) body = `<p class="mute">You can log this day when it comes.</p>`;
   else body = act.map(h => { const s = st(h, k); return `<div class="dprow"><div class="row"><span class="dot" style="--c:${col(h.color)}"></span><b>${esc(h.name || 'Untitled habit')}</b></div>
     <div class="seg" role="group" aria-label="Log ${esc(h.name || 'habit')}">${[['full','Full'],['mini','Mini'],['miss','Missed']].map(([v, l]) => `<button type="button" data-setday="${esc(h.id)}|${k}|${v}" data-s="${v}" aria-pressed="${s === v}">${l}</button>`).join('')}</div></div>`; }).join('');
-  return `<h3>${esc(title)}${k === tk ? ' <span class="chip">Today</span>' : ''}</h3><div style="margin-top:8px">${body}</div>${planList(k)}${dayCal(k, act)}`;
+  return `<h3>${esc(title)}${k === tk ? ' <span class="chip">Today</span>' : ''}</h3>${act.length || ((S.days[k] || {}).items || []).length ? '' : `<p class="mute small" style="margin-top:6px">${hs.length ? 'No habit on this day.' : 'Nothing planned yet.'}</p>`}${planList(k, 'Habits, plan and calendar')}${dayCal(k, act)}`;
 }
 function habitRow(h, m, q){
   const c = col(h.color), tot = goodTotal(h), id = esc(h.id);
@@ -1802,6 +1815,7 @@ V.addEventListener('change', e => {
   if (d.ms) { const [gid, mid] = d.ms.split('|'); const g = clone(S.goals[gid]); const m = (g.ms || []).find(x => x.id === mid); if (m) m.done = el.checked; put('goals', g);
     if (m && m.done) { if (g.ms.every(x => x.done)) { confetti(220); toast(`Every milestone done: ${g.what}`); } else { confetti(70); toast('Milestone done: ' + m.t); } }
     return; }
+  if (d.hpl) { const [id, k] = d.hpl.split('|'); const cur = st(S.habits[id], k), nx = el.checked ? (cur === 'mini' ? 'mini' : 'full') : undefined; setSt(id, k, nx); if (!good(cur) && nx) maybeCelebrate(id, k, nx); return; }
   if (d.pl) { const [k, iid] = d.pl.split('|'); const x = dayDoc(k); const m = (x.items || []).find(y => y.id === iid); if (m) m.done = el.checked; put('days', x);
     if (m && m.done && x.items.every(y => y.done)) { confetti(120); toast('Everything planned for this day is done!'); }
     return; }

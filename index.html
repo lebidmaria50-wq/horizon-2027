@@ -222,7 +222,8 @@ details.gopen .gin{display:flex;flex-direction:column;gap:12px}
 .gms .addrow input{min-height:36px;padding:6px 10px;font-size:14px}
 .addrow{display:flex;gap:8px}
 .addrow input{min-height:40px;padding:8px 12px}
-.gfoot{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:4px}
+.gfoot{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:4px}
+.gfoot .btn.icon:disabled{opacity:.3;cursor:default}
 .counter{display:flex;gap:6px;align-items:center}
 .counter i{width:30px;height:10px;border-radius:5px;background:var(--line);transition:background .3s}
 .counter i.on{background:var(--green)}
@@ -388,6 +389,8 @@ footer .btn{min-height:40px;font-size:14px}
 .evd span{display:grid;place-items:center;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600;color:var(--mute);transition:.15s}
 .evd input:checked+span{background:var(--green);border-color:var(--green);color:var(--onc)}
 .evd input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
+.evd.sm{gap:4px;margin-top:0}
+.evd.sm span{height:38px;border-radius:10px;font-size:12px}
 .ev3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .ev3 label.f{margin:12px 0 4px}
 .ev3 input,.ev3 select{min-height:40px;padding:8px 11px;font-size:15px}
@@ -481,6 +484,7 @@ details.more summary .mute{font-weight:500}
     <button class="btn ghost" id="dlBk" type="button">Download backup</button>
     <button class="btn ghost" id="copyBk" type="button">Copy backup</button>
     <button class="btn ghost" id="restoreBk" type="button">Restore from backup</button>
+    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · day plans</span>
   </div>
 </footer>
 
@@ -527,7 +531,8 @@ details.more summary .mute{font-weight:500}
     <h2 id="bkTitle">Restore from backup</h2>
     <p class="mute small">Paste a backup you copied earlier. Items with the same id are replaced; everything else is kept.</p>
     <label class="f" for="bkText" style="margin-top:16px">Backup text</label>
-    <textarea id="bkText" rows="8"></textarea>
+    <textarea id="bkText" rows="8" placeholder="Paste here, or choose the file below"></textarea>
+    <div class="row" style="margin-top:10px"><label class="btn"><input type="file" id="bkFile" accept=".txt,.json,application/json,text/plain" hidden>Choose file</label><span class="small mute" id="bkMsg"></span></div>
     <div class="dfoot">
       <button class="btn ghost" type="button" id="bkCancel">Cancel</button>
       <button class="btn pri" type="submit">Restore</button>
@@ -659,7 +664,9 @@ const I = {
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
-  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
 
 /* ---------- state & storage ---------- */
@@ -835,6 +842,7 @@ async function sync(){
       if (!dirty) lset('dirty', false);
     }
     setSync(true, `Synced to your Google Drive${email ? ' · ' + email : ''}`);
+    queueCal();
   } catch(e){
     console.error(e); dirty = true;
     setSync(false, e && e.code === 'auth' ? 'Google sign-in expired. Your changes are saved here; sign in again to sync.' : 'Couldn’t sync right now. Your changes are saved on this device and will sync later.');
@@ -912,7 +920,9 @@ function setSt(id, k, s){
 }
 const cycle = s => s === undefined ? 'full' : s === 'full' ? 'mini' : s === 'mini' ? 'miss' : undefined;
 const gProg = g => { const m = g.ms || []; return m.length ? m.filter(x => x.done).length / m.length : (g.pct || 0) / 100; };
-const funded = () => Object.values(S.goals).filter(g => g.funded);
+const gOrd = g => (typeof g.ord === 'number' ? g.ord : (g.created || 0));
+const gSort = (a, b) => gOrd(a) - gOrd(b) || (a.created || 0) - (b.created || 0);
+const funded = () => Object.values(S.goals).filter(g => g.funded).sort(gSort);
 const qOf = m => Math.floor(m / 3);
 const qDoc = q => S.quarters['q' + (q+1)] || {id:'q' + (q+1), story:'', fears:[]};
 const me = () => S.settings.me || {id:'me'};
@@ -1139,11 +1149,62 @@ $('#evForm').addEventListener('submit', async e => {
     $('#evSave').disabled = false;
   }
 });
+let calBusy = false, calAgain = false, calT = null, calErrShown = false;
+const ALLD = [0,1,2,3,4,5,6];
+function queueCal(){ clearTimeout(calT); calT = setTimeout(calAuto, 3000); }
+function hDays(h){ const d = Array.isArray(h.calDays) ? h.calDays.filter(i => i >= 0 && i <= 6) : []; return d.length ? [...new Set(d)].sort() : ALLD; }
+function habitEv(h, a, b){
+  const time = /^\d\d:\d\d$/.test(h.calTime || '') ? h.calTime : '20:00', days = hDays(h), dur = +h.calDur || 15;
+  const s0 = P(a); let g = 0; while (!days.includes((s0.getDay() + 6) % 7) && g++ < 7) s0.setDate(s0.getDate() + 1);
+  if (K(s0) > b) return null;
+  const [hh, mm] = time.split(':').map(Number); s0.setHours(hh, mm, 0, 0); const e0 = new Date(+s0 + dur * 60000);
+  const iso = d => `${K(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`, u = P(b);
+  const body = {summary: `Habit: ${(h.name || '').trim()}`, start: {dateTime: iso(s0), timeZone: TZ}, end: {dateTime: iso(e0), timeZone: TZ},
+    recurrence: [`RRULE:${days.length === 7 ? 'FREQ=DAILY' : 'FREQ=WEEKLY;BYDAY=' + days.map(i => RDAY[i]).join(',')};UNTIL=${u.getFullYear()}${pad(u.getMonth()+1)}${pad(u.getDate())}T235959Z`],
+    description: [h.full && `Full: ${h.full}`, h.mini && `Mini on a rough day: ${h.mini}`, h.reward && `Earn it: ${h.reward}`, 'From your Horizon 2027 planner.'].filter(Boolean).join('\n'),
+    visibility: 'private', transparency: 'transparent', reminders: {useDefault: false, overrides: [{method: 'popup', minutes: 10}]}};
+  return {time, days, dur, sig: JSON.stringify([body.summary, body.start.dateTime.slice(11), dur, days, b, body.description]), body};
+}
+async function calAuto(){
+  if (!ready || !calOn() || !me().autoCal) return;
+  if (calBusy) { calAgain = true; return; }
+  calBusy = true; let changed = false, added = 0;
+  try {
+    for (const id of Object.keys(S.habits)) {
+      const h = S.habits[id]; if (!h || !(h.name || '').trim() || h.calOff) continue;
+      const b = h.end || `${Y}-12-31`, a0 = h.start > tk ? h.start : tk;
+      const manual = Object.entries(h.gcal || {}).some(([k, g]) => k !== 'auto' && g && g.id && (g.b || `${k}-31`) >= a0);
+      if (manual) continue;
+      const e = (h.gcal || {}).auto;
+      if (e && e.id) {
+        const want = habitEv(h, e.a, b); if (!want || want.sig === e.sig) continue;
+        try {
+          await gapi(`${GCAL}/calendars/primary/events/${encodeURIComponent(e.id)}?sendUpdates=none`, {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(want.body)});
+          const x = clone(S.habits[id]); x.gcal = {...(x.gcal || {}), auto: {...e, time: want.time, days: want.days, b, sig: want.sig}}; put('habits', x, true); changed = true; continue;
+        } catch(err){ if (!(err && (err.status === 404 || err.status === 410))) throw err; }
+      }
+      if (a0 > b) continue;
+      const want = habitEv(h, a0, b); if (!want) continue;
+      const r = await gapi(`${GCAL}/calendars/primary/events?sendUpdates=none`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(want.body)});
+      const x = clone(S.habits[id]); x.gcal = {...(x.gcal || {}), auto: {id: (r && r.id) || '', time: want.time, a: a0, b, days: want.days, sig: want.sig, auto: true}};
+      put('habits', x, true); changed = true; added++;
+    }
+    calErrShown = false;
+    if (added) toast(`Added ${added} habit${added > 1 ? 's' : ''} to Google Calendar.`);
+  } catch(err){ if (!calErrShown) { calErrShown = true; toast(calErr(err).msg); } }
+  calBusy = false;
+  if (changed) schedule();
+  if (calAgain) { calAgain = false; queueCal(); }
+}
+async function dropHabitEvents(h){
+  if (!calOn() || !h || !h.gcal) return;
+  for (const g of Object.values(h.gcal)) if (g && g.id) { try { await gapi(`${GCAL}/calendars/primary/events/${encodeURIComponent(g.id)}?sendUpdates=none`, {method:'DELETE'}); } catch(e){} }
+}
 async function removeEv(id){
   const h = S.habits[id]; const e = h && evOf(h, ui.month); if (!e) return; const [key, g] = e;
   try { if (g.id) await gapi(`${GCAL}/calendars/primary/events/${encodeURIComponent(g.id)}?sendUpdates=none`, {method:'DELETE'}); }
   catch(e){ if (!(e && (e.status === 404 || e.status === 410))) { toast(calErr(e).msg); return; } }
-  const x = clone(S.habits[id]); delete x.gcal[key]; put('habits', x); toast('Removed from Google Calendar.');
+  const x = clone(S.habits[id]); delete x.gcal[key]; if (key === 'auto') x.calOff = true; put('habits', x); toast('Removed from Google Calendar.');
 }
 const isRough = () => { try { return localStorage.getItem('h27-rough') === tk; } catch(e){ return false; } };
 
@@ -1334,6 +1395,7 @@ function vMonth(){
       <div class="kpis" ${hs.length ? '' : 'hidden'}><div class="kpi g"><b>${tot.full}</b><span>full</span></div><div class="kpi b"><b>${tot.mini}</b><span>mini</span></div><div class="kpi o"><b>${tot.miss}</b><span>missed</span></div><div class="kpi"><b>${Math.round(rate*100)}%</b><span>kept</span></div></div>
     </div>
   </section>
+  ${CLIENT_ID ? `<div class="card autocal" style="margin-top:18px"><button class="toggle" type="button" id="autoCal" aria-pressed="${!!(me().autoCal && calOn())}"><span class="sw"></span>Auto-add habits to Google Calendar</button><p class="small mute" style="margin-top:8px">${me().autoCal && calOn() ? 'On. Every habit becomes a private, repeating event at its own time and days (set them under Edit habit). Renaming, changing or deleting a habit updates the calendar too.' : me().autoCal ? 'Sign in with Google to keep your calendar in sync.' : 'Off. Turn it on and each habit is added for you, from its start until its end date (or the end of 2027).'}</p></div>` : ''}
   <div class="stack" style="margin-top:18px">${hs.map(h => habitRow(h, m, q)).join('')}</div>`;
 }
 function planList(k, title){
@@ -1371,6 +1433,7 @@ function habitRow(h, m, q){
     <div class="prog"><i style="width:${Math.min(100, tot / 66 * 100).toFixed(1)}%"></i></div>
     ${CLIENT_ID && token ? (() => { const e = evOf(h, m), g = e && e[1]; const r = evRange(h);
       return g ? `<div class="gc"><span class="chip">${I.check.replace('<svg', '<svg width="13" height="13"')} In Google Calendar${g.time ? ' · ' + esc(g.time) : ''}${g.days && g.days.length < 7 ? ' · ' + g.days.map(i => DOW[i]).join(', ') : ''}</span><button class="btn ghost" type="button" data-rmev="${id}">Remove</button></div>`
+        : me().autoCal && !h.calOff && (h.name || '').trim() ? `<div class="gc"><span class="mute">Adding to Google Calendar…</span></div>`
         : r.ok ? `<div class="gc"><button class="btn" type="button" data-addev="${id}">Add to Google Calendar</button><span class="mute">pick days, time and how long</span></div>` : ''; })() : ''}
     <details class="more hed" data-sec="h|${id}" ${ui.open.has('h|' + h.id) ? 'open' : ''} style="margin-top:10px"><summary>Edit habit</summary>
       <div class="two">
@@ -1382,6 +1445,8 @@ function habitRow(h, m, q){
         <div><label class="f" for="h_goal_${id}">Serves goal</label><select id="h_goal_${id}" data-col="habits" data-id="${id}" data-k="goal"><option value="">None</option>${goals.map(g => `<option value="${esc(g.id)}" ${g.id === h.goal ? 'selected' : ''}>${esc(g.what)}</option>`).join('')}</select></div>
         <div><label class="f" for="h_fear_${id}">Fixes fear <small>from Q${qOf(m)+1}</small></label><select id="h_fear_${id}" data-col="habits" data-id="${id}" data-k="fear"><option value="">None</option>${fears.map(x => `<option value="${esc(x.id)}" ${x.id === h.fear ? 'selected' : ''}>${esc(x.t)}</option>`).join('')}</select></div>
         <div><label class="f" for="h_start_${id}">Start date</label><input type="date" id="h_start_${id}" data-hstart="${id}" value="${esc(h.start)}"></div>
+        ${CLIENT_ID ? `<div><label class="f" for="h_ct_${id}">Calendar time <small>for auto-add</small></label><div class="row" style="flex-wrap:nowrap;gap:6px"><input type="time" id="h_ct_${id}" data-hcal="${id}|calTime" value="${esc(/^\d\d:\d\d$/.test(h.calTime || '') ? h.calTime : '20:00')}"><select data-hcal="${id}|calDur" aria-label="Length" style="width:110px;flex:none">${[5,10,15,20,30,45,60,90].map(v => `<option value="${v}" ${(+h.calDur || 15) === v ? 'selected' : ''}>${v < 60 ? v + ' min' : v / 60 + ' h'}</option>`).join('')}</select></div></div>
+        <div><label class="f">Calendar days</label><div class="evd sm">${DOW.map((d, i) => `<label><input type="checkbox" data-hday="${id}|${i}" ${hDays(h).includes(i) ? 'checked' : ''}><span>${d.slice(0, 2)}</span></label>`).join('')}</div></div>` : ''}
         <div><label class="f">Colour</label><div class="colors">${COLORS.map(x => `<label><input type="radio" name="hc_${id}" data-hcolor="${id}" value="${x}" ${x === c ? 'checked' : ''} aria-label="Colour"><span style="--c:${x}"></span></label>`).join('')}</div></div>
       </div>
       <label class="f">End of month: keep, adjust or replace?</label>
@@ -1433,7 +1498,7 @@ function vQuarter(){
 
 /* ---------- YEAR ---------- */
 function vYear(){
-  const all = Object.values(S.goals).sort((a, b) => (a.created || 0) - (b.created || 0));
+  const all = Object.values(S.goals).sort(gSort);
   const fu = all.filter(g => g.funded), off = all.filter(g => !g.funded);
   const n = fu.length;
   const counter = [...Array(Math.max(MAXF, n))].map((_, i) => `<i class="${i < n ? (i < MAXF ? 'on' : 'more') : ''}"></i>`).join('');
@@ -1447,7 +1512,8 @@ function vYear(){
   ${off.length ? `<h3 style="margin:30px 0 12px">Off the table <span class="mute small" style="font-weight:500">· not funded this year</span></h3><div class="cards">${off.map(gCard).join('')}</div>` : ''}
   ${all.length ? `<div class="card" style="margin-top:30px"><div class="row"><h3>Habits kept by month</h3><span class="sp"></span><span class="mute small">full and mini days, out of days logged</span></div><div class="bars" style="margin-top:14px">${months.map(([l, p, d]) => `<div class="bar"><span>${l}</span><div><i style="width:${(p*100).toFixed(1)}%"></i></div><b>${d ? Math.round(p*100) + '%' : '–'}</b></div>`).join('')}</div></div>` : ''}`;
 }
-function gCard(g){
+function gCard(g, gi, garr){
+  const gfirst = gi === 0, glast = !garr || gi === garr.length - 1;
   const c = col(g.color), p = gProg(g), ms = g.ms || [], id = esc(g.id);
   const nudge = g.level === 'easy' ? 'Too easy: you’d hit it without changing. Raise it until it forces a change.' : g.level === 'impossible' ? 'Moonshot: break it into milestones and put only the first one in 2027.' : '';
   const src = imgSrc(g), q0 = (g.quotes || [])[0];
@@ -1491,7 +1557,7 @@ function gCard(g){
     ${budget}${quotes}${notes}
     </div></details>
     </div></details>
-    <div class="gfoot"><button class="btn ${g.funded ? '' : 'pri'}" type="button" data-fund="${id}">${g.funded ? 'Unfund' : 'Fund this goal'}</button><span class="sp"></span><button class="btn icon ghost" type="button" data-editgoal="${id}" aria-label="Edit card">${I.edit}</button><button class="btn icon ghost" type="button" data-delgoal="${id}" aria-label="Delete card">${I.trash}</button></div>
+    <div class="gfoot"><button class="btn ${g.funded ? '' : 'pri'}" type="button" data-fund="${id}">${g.funded ? 'Unfund' : 'Fund this goal'}</button><span class="sp"></span><button class="btn icon ghost" type="button" data-gmove="${id}|-1" aria-label="Move card earlier" title="Move earlier" ${gfirst ? 'disabled' : ''}>${I.left}</button><button class="btn icon ghost" type="button" data-gmove="${id}|1" aria-label="Move card later" title="Move later" ${glast ? 'disabled' : ''}>${I.right}</button><button class="btn icon ghost" type="button" data-editgoal="${id}" aria-label="Edit card">${I.edit}</button><button class="btn icon ghost" type="button" data-delgoal="${id}" aria-label="Delete card">${I.trash}</button></div>
   </article>`;
 }
 
@@ -1524,7 +1590,9 @@ function toast(msg, btn, cb){
   $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), btn ? 6000 : 3000);
 }
 $('#toastBtn').addEventListener('click', () => { if (tcb) tcb(); tcb = null; $('#toast').classList.remove('on'); });
-function removeWithUndo(c, id, label){ const old = clone(S[c][id]); if (!old) return; del(c, id); toast(label + ' deleted', 'Undo', () => put(c, old)); }
+function removeWithUndo(c, id, label){ const old = clone(S[c][id]); if (!old) return; del(c, id);
+  if (c === 'habits' && old.gcal && Object.keys(old.gcal).length && calOn()) { const t = setTimeout(() => dropHabitEvents(old), 6000); toast(label + ' deleted. Its calendar event goes too.', 'Undo', () => { clearTimeout(t); put(c, old); }); return; }
+  toast(label + ' deleted', 'Undo', () => put(c, old)); }
 
 /* ---------- goal dialog ---------- */
 const dlg = $('#goalDlg');
@@ -1598,6 +1666,10 @@ const V = $('#view');
 V.addEventListener('click', e => {
   const t = e.target.closest('button,a[data-jump]'); if (!t) return;
   const d = t.dataset;
+  if (t.id === 'autoCal') {
+    if (me().autoCal && calOn()) { put('settings', {...clone(me()), id:'me', autoCal:false}); toast('Auto-add is off. Events already in your calendar stay there.'); return; }
+    (async () => { if (!calOn()) await connectCal(); if (!calOn()) return; put('settings', {...clone(me()), id:'me', autoCal:true}); toast('Adding your habits to Google Calendar…'); calAuto(); })();
+    return; }
   if (t.id === 'rough') { try { localStorage.setItem('h27-rough', isRough() ? '' : tk); } catch(err){} render(); return; }
   if (d.log) { const h = S.habits[d.log]; const cur = st(h, tk); const nx = cur === d.s ? undefined : d.s; setSt(d.log, tk, nx); if (d.s === 'full' && cur !== 'full' && h.reward) toast('Nice. You earned it: ' + h.reward); if (!good(cur)) maybeCelebrate(d.log, tk, nx); return; }
   if (d.cell) { const [id, k] = d.cell.split('|'); const cur = st(S.habits[id], k), nx = cycle(cur); setSt(id, k, nx); if (!good(cur)) maybeCelebrate(id, k, nx); return; }
@@ -1649,6 +1721,10 @@ V.addEventListener('click', e => {
   if (d.plmove) { const [k, iid, dir] = d.plmove.split('|'); const x = dayDoc(k); const a = x.items || [], i = a.findIndex(m => m.id === iid), j = i + +dir; if (i < 0 || j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; put('days', x); return; }
   if (d.pled) { ui.plEdit = d.pled; render(); const el = V.querySelector(`[data-pledit="${CSS.escape(d.pled)}"]`); if (el) { el.focus(); el.select(); } return; }
   if (d.delpl) { const [k, iid] = d.delpl.split('|'); const x = dayDoc(k); x.items = (x.items || []).filter(m => m.id !== iid); put('days', x); return; }
+  if (d.gmove) { const [gid, dir] = d.gmove.split('|'); const g0 = S.goals[gid]; if (!g0) return;
+    const grp = Object.values(S.goals).filter(x => !!x.funded === !!g0.funded).sort(gSort); const i = grp.findIndex(x => x.id === gid), j = i + +dir; if (i < 0 || j < 0 || j >= grp.length) return;
+    [grp[i], grp[j]] = [grp[j], grp[i]]; grp.forEach((x, k) => { if (x.ord !== k) { const c = clone(x); c.ord = k; put('goals', c, true); } }); render();
+    requestAnimationFrame(() => { const b = V.querySelector(`[data-gmove="${CSS.escape(d.gmove)}"]`); if (b && !b.disabled) b.focus(); }); return; }
   if (d.msmove) { const [gid, mid, dir] = d.msmove.split('|'); const g = clone(S.goals[gid]); const a = g.ms || [], i = a.findIndex(m => m.id === mid), j = i + +dir; if (i < 0 || j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; ui.open.add('g|' + gid); put('goals', g); requestAnimationFrame(() => { const b = V.querySelector(`[data-msmove="${CSS.escape(gid + '|' + mid + '|' + dir)}"]`); if (b && !b.disabled) b.focus(); }); return; }
   if (d.msed) { ui.msEdit = d.msed; ui.open.add('g|' + d.msed.split('|')[0]); render(); const el = V.querySelector(`[data-msedit="${CSS.escape(d.msed)}"]`); if (el) { el.focus(); el.select(); } return; }
   if (d.delms) { const [gid, mid] = d.delms.split('|'); const g = clone(S.goals[gid]); g.ms = (g.ms || []).filter(m => m.id !== mid); put('goals', g); return; }
@@ -1662,6 +1738,9 @@ V.addEventListener('change', e => {
     if (m && m.done && x.items.every(y => y.done)) { confetti(120); toast('Everything planned for this day is done!'); }
     return; }
   if (d.hcolor) { const h = clone(S.habits[d.hcolor]); h.color = el.value; put('habits', h); return; }
+  if (d.hcal) { const [hid, k] = d.hcal.split('|'); const h = clone(S.habits[hid]); if (!h) return; h[k] = k === 'calDur' ? +el.value : el.value; put('habits', h, true); return; }
+  if (d.hday) { const hid = d.hday.split('|')[0]; const days = [...V.querySelectorAll(`[data-hday^="${CSS.escape(hid)}|"]`)].filter(x => x.checked).map(x => +x.dataset.hday.split('|')[1]);
+    if (!days.length) { el.checked = true; toast('Pick at least one day.'); return; } const h = clone(S.habits[hid]); h.calDays = days; put('habits', h, true); return; }
   if (d.hstart) { if (!el.value) return; const h = clone(S.habits[d.hstart]); h.start = el.value; put('habits', h, true); return; }
   if (el.tagName === 'SELECT' && d.col) edit(d.col, d.id, d.k, el.value);
 });
@@ -1785,12 +1864,14 @@ $('#copyBk').addEventListener('click', async () => {
   catch(e){ toast('Couldn’t copy here. Your browser blocked the clipboard.'); }
 });
 const bk = $('#bkDlg');
-$('#restoreBk').addEventListener('click', () => { $('#bkText').value = ''; bk.showModal(); });
+$('#restoreBk').addEventListener('click', () => { $('#bkText').value = ''; $('#bkMsg').textContent = ''; $('#bkFile').value = ''; bk.showModal(); });
+$('#bkFile').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 5e6) { $('#bkMsg').textContent = 'That file is too big.'; return; } $('#bkText').value = await f.text(); $('#bkMsg').textContent = f.name + ' loaded. Click Restore.'; });
 $('#bkCancel').addEventListener('click', () => bk.close());
 $('#bkForm').addEventListener('submit', e => {
   e.preventDefault();
-  let d; try { d = JSON.parse($('#bkText').value); } catch(err){ toast('That doesn’t look like a backup.'); return; }
-  if (!d || typeof d !== 'object' || !COLS.some(c => d[c] && typeof d[c] === 'object')) { toast('That doesn’t look like a backup.'); return; }
+  const raw = $('#bkText').value.trim().replace(/^```\w*\s*|\s*```$/g, '');
+  let d; try { d = JSON.parse(raw); } catch(err){ $('#bkMsg').textContent = !raw ? 'Paste the text or choose the file first.' : raw.startsWith('{') && !raw.endsWith('}') ? 'The text is cut off. Copy everything, up to the last }.' : 'That isn’t backup text. Copy everything from the first { to the last }.'; return; }
+  if (!d || typeof d !== 'object' || !COLS.some(c => d[c] && typeof d[c] === 'object')) { $('#bkMsg').textContent = 'That doesn’t look like a backup.'; return; }
   let n = 0;
   for (const c of COLS) for (const [id, o] of Object.entries(d[c] || {})) if (o && typeof o === 'object' && typeof id === 'string' && /^[\w-]{1,64}$/.test(id)) { { const x = {...o, id}; delete x._u; if (put(c, x, true)) n++; } }
   bk.close(); render(); toast(`Restored ${n} items.`);

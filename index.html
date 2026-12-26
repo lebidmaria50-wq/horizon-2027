@@ -29,6 +29,10 @@
 --blue2:light-dark(#e8f0ff,#11264a);
 --accent:light-dark(#e8582a,#ff8b5c);
 --accent2:light-dark(#fff1ea,#3a1c11);
+--orange:light-dark(#c2680a,#ffb357);
+--orange2:light-dark(#fff3e2,#3a2810);
+--red:light-dark(#d32f2f,#ff7676);
+--red2:light-dark(#fdecec,#3d1517);
 --onc:light-dark(#ffffff,#04201a);
 --shadow:0 1px 2px rgba(10,40,50,.05),0 10px 30px -12px rgba(10,40,50,.14);
 --r:18px;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -112,9 +116,9 @@ label.f small{font-weight:400;color:var(--mute)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
 .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
-.chip.easy{background:var(--blue2);color:var(--blue);border-color:transparent}
-.chip.hard{background:var(--green2);color:var(--green);border-color:transparent}
-.chip.impossible{background:var(--accent2);color:var(--accent);border-color:transparent}
+.chip.easy{background:var(--green2);color:var(--green);border-color:transparent}
+.chip.hard{background:var(--orange2);color:var(--orange);border-color:transparent}
+.chip.impossible{background:var(--red2);color:var(--red);border-color:transparent}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--green));flex:none;display:inline-block}
 .pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .pills button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;color:var(--mute);transition:.2s}
@@ -186,12 +190,17 @@ label.f small{font-weight:400;color:var(--mute)}
 @keyframes bar{from{width:0}}
 
 /* goal cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
-.gcard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .25s var(--ease),box-shadow .25s}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;align-items:start}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .25s var(--ease),box-shadow .25s}
 .gcard:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(10,40,50,.05),0 18px 40px -16px rgba(10,40,50,.22)}
 .gcard.off{background:var(--soft);box-shadow:none}
 .gtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
-.gtop h3{font-size:21px;line-height:1.2;margin-top:6px}
+.gtop h3{font-size:18px;line-height:1.25;margin-top:6px}
+.gsum{font-size:13px;color:var(--mute);display:flex;gap:4px 12px;flex-wrap:wrap}
+.gsum b{color:var(--ink);font-weight:600}
+details.gopen>summary{color:var(--blue)}
+details.gopen[open]>summary{margin-bottom:6px}
+details.gopen .gin{display:flex;flex-direction:column;gap:12px}
 .lines{border-top:1px dashed var(--line)}
 .lines div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .lines dt{color:var(--mute);font-size:13px;font-weight:600;padding-top:2px}
@@ -210,6 +219,7 @@ label.f small{font-weight:400;color:var(--mute)}
 .counter i{width:30px;height:10px;border-radius:5px;background:var(--line);transition:background .3s}
 .counter i.on{background:var(--green)}
 .counter i.over{background:var(--accent)}
+.counter i.more{background:var(--blue)}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:44px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}
 .bar span:first-child{color:var(--mute);font-weight:600}
@@ -264,6 +274,12 @@ label.f small{font-weight:400;color:var(--mute)}
 .decide button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;transition:.2s}
 .decide button:hover{border-color:var(--green)}
 .decide button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hed .two{gap:0 12px}
+.hed label.f{margin:10px 0 4px;font-size:13px}
+.hed input,.hed select{min-height:38px;padding:7px 11px;font-size:14px;border-radius:10px}
+.hed .colors span{width:28px;height:28px}
+.hed .decide button{min-height:36px;font-size:14px}
+.hed .colors{min-height:38px;align-items:center}
 
 /* week */
 .wnav{display:flex;align-items:center;gap:8px}
@@ -287,6 +303,12 @@ label.f small{font-weight:400;color:var(--mute)}
 .past span{font-size:14px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .auto{font-size:14px;color:var(--mute);margin-bottom:6px}
 .auto b{color:var(--ink);font-weight:600}
+.rv{display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px;margin-top:6px}
+.rv label.f{margin:12px 0 4px;font-size:14px}
+.rv .auto{font-size:13px;margin-bottom:4px}
+.rv textarea{min-height:52px;font-size:14px;padding:8px 11px;border-radius:10px}
+.rv .cause{margin-top:2px}
+.rv .cause button{min-height:32px;padding:0 11px;font-size:13px}
 
 /* dialog, toast, footer */
 dialog{border:0;border-radius:24px;padding:0;width:min(580px,calc(100% - 24px));background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.28)}
@@ -301,6 +323,8 @@ dialog h2{font-size:26px;margin-bottom:4px}
 .lvl span{display:block;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--soft);min-height:44px;transition:.2s;font-size:13px;color:var(--mute)}
 .lvl span b{display:block;font-size:15px;color:var(--ink)}
 .lvl input:checked+span{border-color:var(--green);background:var(--green2)}
+.lvl input[value=hard]:checked+span{border-color:var(--orange);background:var(--orange2)}
+.lvl input[value=impossible]:checked+span{border-color:var(--red);background:var(--red2)}
 .lvl input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
 .colors{display:flex;gap:10px;flex-wrap:wrap}
 .colors label{cursor:pointer}
@@ -345,6 +369,19 @@ footer .btn{min-height:40px;font-size:14px}
 .calpick label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 10px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
 .calpick label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.evq{display:flex;gap:6px;flex-wrap:wrap}
+.evq button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+.evq button[aria-pressed=true]{border-color:var(--green);background:var(--green2);color:var(--green)}
+.evd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.evd label{cursor:pointer}
+.evd input{position:absolute;opacity:0;width:1px;height:1px}
+.evd span{display:grid;place-items:center;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600;color:var(--mute);transition:.15s}
+.evd input:checked+span{background:var(--green);border-color:var(--green);color:var(--onc)}
+.evd input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
+.ev3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.ev3 label.f{margin:12px 0 4px}
+.ev3 input,.ev3 select{min-height:40px;padding:8px 11px;font-size:15px}
+@media(min-width:560px){.ev3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .gc .chip{color:var(--green)}
 .daycal{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}
 .daycal p.small{margin-bottom:6px}
@@ -360,7 +397,7 @@ footer .btn{min-height:40px;font-size:14px}
 .letter img{width:76px;height:76px;border-radius:50%;object-fit:cover;float:right;margin:0 0 8px 14px;background:var(--soft)}
 .why2{margin-top:8px;font-size:15px;color:var(--mute)}
 .why2 span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:3px}
-.cover{margin:-20px -20px 0;aspect-ratio:2/1;border-radius:22px 22px 0 0;overflow:hidden;background:var(--soft)}
+.cover{margin:-16px -16px 0;height:120px;border-radius:20px 20px 0 0;overflow:hidden;background:var(--soft)}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .gq{font-style:italic;color:var(--mute);font-size:15px}
 .gq small{font-style:normal}
@@ -373,6 +410,7 @@ details.more summary .mute{font-weight:500}
 .budbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:4px 0 8px}
 .budbar i{display:block;height:100%;background:var(--green);border-radius:4px}
 .budbar i.over{background:var(--accent)}
+.budbar i.src{background:var(--blue)}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
 .li .x,.qt .x{border:0;background:none;cursor:pointer;color:var(--mute);width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
 .li .x:hover,.qt .x:hover{background:var(--soft);color:var(--ink)}
@@ -459,8 +497,12 @@ details.more summary .mute{font-weight:500}
     <div class="pic"><img id="gPicPrev" alt="" hidden><label class="btn"><input type="file" id="gPic" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Choose picture">Choose picture</label><button class="btn ghost" type="button" id="gPicDel" hidden>Remove</button><span class="mute small" id="gPicMsg"></span></div>
     <div class="two">
       <div><label class="f" for="gDue">Target date</label><input type="date" id="gDue"></div>
-      <div><label class="f" for="gBud">Budget <small>planned</small></label><div class="row" style="flex-wrap:nowrap;gap:6px"><input id="gBud" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><select id="gCur" style="width:100px;flex:none" aria-label="Currency"></select></div></div>
+      <div><label class="f" for="gCur">Currency</label><select id="gCur"></select></div>
+      <div><label class="f" for="gBudMin">Budget from <small>lowest</small></label><input id="gBudMin" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 400"></div>
+      <div><label class="f" for="gBud">Budget to <small>highest</small></label><input id="gBud" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 600"></div>
     </div>
+    <p class="small mute" style="margin-top:6px">Add where the money comes from (savings, family, scholarship) on the card, under Budget.</p>
+    <datalist id="srcList"><option value="My savings"><option value="Salary"><option value="Side job"><option value="Dad"><option value="Mom"><option value="Family"><option value="Scholarship"><option value="Gift"><option value="Loan"></datalist>
     <label class="f" for="gNotes">Notes</label>
     <textarea id="gNotes" rows="3" maxlength="3000" placeholder="Anything you want to remember about this goal"></textarea>
     <div class="dfoot">
@@ -518,10 +560,15 @@ details.more summary .mute{font-weight:500}
   <form id="evForm" method="dialog">
     <h2 id="evTitle">Add habit to Google Calendar</h2>
     <p class="mute small" id="evInfo"></p>
-    <div class="two" style="margin-top:6px">
+    <label class="f" style="margin-top:14px">Which days</label>
+    <div class="evq" id="evQuick"><button type="button" data-q="0123456">Every day</button><button type="button" data-q="01234">Weekdays</button><button type="button" data-q="024">Mon · Wed · Fri</button><button type="button" data-q="56">Weekend</button></div>
+    <div class="evd" id="evDays"><label><input type="checkbox" value="0" checked><span>Mon</span></label><label><input type="checkbox" value="1" checked><span>Tue</span></label><label><input type="checkbox" value="2" checked><span>Wed</span></label><label><input type="checkbox" value="3" checked><span>Thu</span></label><label><input type="checkbox" value="4" checked><span>Fri</span></label><label><input type="checkbox" value="5" checked><span>Sat</span></label><label><input type="checkbox" value="6" checked><span>Sun</span></label></div>
+    <div class="ev3">
+      <div><label class="f" for="evFrom">From</label><input type="date" id="evFrom"></div>
+      <div><label class="f" for="evTo">Until</label><input type="date" id="evTo"></div>
       <div><label class="f" for="evTime">Time</label><input type="time" id="evTime" value="21:00" required></div>
-      <div><label class="f" for="evDur">Length</label><select id="evDur"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></div>
-      <div><label class="f" for="evRem">Reminder</label><select id="evRem"><option value="0">At the start</option><option value="5">5 minutes before</option><option value="10" selected>10 minutes before</option><option value="30">30 minutes before</option><option value="-1">No reminder</option></select></div>
+      <div><label class="f" for="evDur">Length</label><select id="evDur"><option value="5">5 min</option><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></div>
+      <div><label class="f" for="evRem">Reminder</label><select id="evRem"><option value="0">At the start</option><option value="5">5 min before</option><option value="10" selected>10 min before</option><option value="30">30 min before</option><option value="60">1 hour before</option><option value="-1">No reminder</option></select></div>
     </div>
     <p class="mute small" id="evMsg" style="margin-top:12px" role="status"></p>
     <div class="dfoot">
@@ -547,7 +594,7 @@ details.more summary .mute{font-weight:500}
 
 <script>
 {
-const Y = 2027, MAXF = 5;
+const Y = 2027, MAXF = 5; // 3–5 is the advice, not a limit
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const COLORS = ['#0b9467','#1f63e6','#0b8a92','#0ea5e9','#d99a00','#e8582a'];
@@ -1024,33 +1071,56 @@ function evRange(h){
   let a = [first, h.start, tk].sort().pop(); const b = h.end && h.end < last ? h.end : last;
   return {key, a, b, ok: a <= b};
 }
+function evOf(h, m){
+  const key = mk(Y, m), first = `${key}-01`, last = `${key}-${pad(daysIn(Y, m))}`, all = Object.entries(h.gcal || {});
+  return all.find(([k]) => k === key) || all.find(([, g]) => g && g.a && g.b && g.a <= last && g.b >= first) || null;
+}
+const RDAY = ['MO','TU','WE','TH','FR','SA','SU'];
+const evDays = () => [...document.querySelectorAll('#evDays input:checked')].map(x => +x.value);
+function evInfo(){
+  const h = S.habits[evFor]; if (!h) return;
+  const d = evDays(), a = $('#evFrom').value, b = $('#evTo').value;
+  const when = d.length === 7 ? 'every day' : d.length ? 'every ' + d.map(i => DOW[i]).join(', ') : 'no days picked';
+  $('#evInfo').textContent = `“Habit: ${h.name || 'my habit'}”, ${when}${a && b ? `, from ${fmt(P(a), {day:'numeric', month:'short'})} to ${fmt(P(b), {day:'numeric', month:'short'})}` : ''}. Private, shown as free, no guests.`;
+  document.querySelectorAll('#evQuick button').forEach(x => x.setAttribute('aria-pressed', x.dataset.q === d.join('')));
+}
 function openEv(id){
   const h = S.habits[id]; if (!h) return; evFor = id;
   const r = evRange(h);
-  $('#evInfo').textContent = `“Habit: ${h.name || 'my habit'}” every day from ${fmt(P(r.a), {day:'numeric', month:'long'})} to ${fmt(P(r.b), {day:'numeric', month:'long'})}, on your personal calendar. Private, shown as free, no guests.`;
-  $('#evMsg').textContent = ''; $('#evSave').disabled = false;
+  $('#evFrom').value = r.a; $('#evFrom').min = tk > `${Y}-01-01` ? tk : `${Y}-01-01`; $('#evFrom').max = `${Y}-12-31`;
+  $('#evTo').value = h.end && h.end > r.b ? h.end : r.b; $('#evTo').max = `${Y}-12-31`;
+  document.querySelectorAll('#evDays input').forEach(x => x.checked = true);
+  evInfo(); $('#evMsg').textContent = ''; $('#evSave').disabled = false;
   edl.showModal();
 }
+$('#evDays').addEventListener('change', evInfo);
+$('#evFrom').addEventListener('change', () => { if ($('#evTo').value < $('#evFrom').value) $('#evTo').value = $('#evFrom').value; evInfo(); });
+$('#evTo').addEventListener('change', evInfo);
+$('#evQuick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = b.dataset.q.split('').map(Number); document.querySelectorAll('#evDays input').forEach(x => x.checked = q.includes(+x.value)); evInfo(); });
 $('#evCancel').addEventListener('click', () => edl.close());
 $('#evForm').addEventListener('submit', async e => {
   e.preventDefault();
   const h = S.habits[evFor]; if (!h) return;
-  const r = evRange(h); if (!r.ok) return;
+  const r = evRange(h), days = evDays(), a0 = $('#evFrom').value, b0 = $('#evTo').value;
+  if (!days.length) { $('#evMsg').textContent = 'Pick at least one day.'; return; }
+  if (!a0 || !b0 || b0 < a0) { $('#evMsg').textContent = 'Check the dates: “until” must be after “from”.'; return; }
   const [hh, mm] = ($('#evTime').value || '21:00').split(':').map(Number);
   const dur = +$('#evDur').value || 15, rem = +$('#evRem').value;
-  const s0 = new Date(P(r.a)); s0.setHours(hh, mm, 0, 0); const e0 = new Date(+s0 + dur * 60000);
+  const s0 = new Date(P(a0)); let guard = 0; while (!days.includes((s0.getDay() + 6) % 7) && guard++ < 7) s0.setDate(s0.getDate() + 1);
+  if (K(s0) > b0) { $('#evMsg').textContent = 'None of the picked days falls between these dates.'; return; }
+  s0.setHours(hh, mm, 0, 0); const e0 = new Date(+s0 + dur * 60000);
   const iso = d => `${K(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
-  const u = P(r.b);
+  const u = P(b0);
   const input = {summary: `Habit: ${h.name || 'my habit'}`, start: {dateTime: iso(s0), timeZone: TZ}, end: {dateTime: iso(e0), timeZone: TZ},
-    recurrence: [`RRULE:FREQ=DAILY;UNTIL=${u.getFullYear()}${pad(u.getMonth()+1)}${pad(u.getDate())}T235959Z`],
+    recurrence: [`RRULE:${days.length === 7 ? 'FREQ=DAILY' : 'FREQ=WEEKLY;BYDAY=' + days.map(i => RDAY[i]).join(',')};UNTIL=${u.getFullYear()}${pad(u.getMonth()+1)}${pad(u.getDate())}T235959Z`],
     description: [h.full && `Full: ${h.full}`, h.mini && `Mini on a rough day: ${h.mini}`, h.reward && `Earn it: ${h.reward}`, 'From your Horizon 2027 planner.'].filter(Boolean).join('\n'),
     visibility: 'private', transparency: 'transparent', reminders: rem >= 0 ? {useDefault: false, overrides: [{method:'popup', minutes: rem}]} : {useDefault: false}};
   $('#evSave').disabled = true; $('#evMsg').textContent = 'Adding to your calendar…';
   try {
     const p = await gapi(`${GCAL}/calendars/primary/events?sendUpdates=none`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(input)});
     const eid = (p && p.id) || '';
-    const x = clone(S.habits[evFor]); x.gcal = {...(x.gcal || {}), [r.key]: {id: eid, time: $('#evTime').value}};
-    put('habits', x); edl.close(); toast(`Added to Google Calendar for ${MONTHS[ui.month]}.`);
+    const x = clone(S.habits[evFor]); x.gcal = {...(x.gcal || {}), [r.key]: {id: eid, time: $('#evTime').value, a: a0, b: b0, days}};
+    put('habits', x); edl.close(); toast('Added to Google Calendar.');
   } catch(err){
     const ce = calErr(err);
     $('#evMsg').textContent = err && (err.code === 'network' || err.code === 'busy') ? 'No clear answer from Google. Check your calendar before trying again, so you don’t get two events.' : ce.msg;
@@ -1058,7 +1128,7 @@ $('#evForm').addEventListener('submit', async e => {
   }
 });
 async function removeEv(id){
-  const h = S.habits[id]; const key = mk(Y, ui.month); const g = h && h.gcal && h.gcal[key]; if (!g) return;
+  const h = S.habits[id]; const e = h && evOf(h, ui.month); if (!e) return; const [key, g] = e;
   try { if (g.id) await gapi(`${GCAL}/calendars/primary/events/${encodeURIComponent(g.id)}?sendUpdates=none`, {method:'DELETE'}); }
   catch(e){ if (!(e && (e.status === 404 || e.status === 410))) { toast(calErr(e).msg); return; } }
   const x = clone(S.habits[id]); delete x.gcal[key]; put('habits', x); toast('Removed from Google Calendar.');
@@ -1159,7 +1229,7 @@ function checklist(qi, mi){
   const f = funded().length, q = qDoc(qi), fears = q.fears || [];
   const monthHab = habitsIn(mi);
   const items = [
-    [f >= 3 && f <= MAXF, 'Fund 3–5 goal cards', f ? `${f} funded` : 'Write a card for every goal, then pick the few that matter', '#year'],
+    [f >= 3, 'Fund your top goal cards', f ? `${f} funded` : 'Write a card for every goal, then pick the few that matter', '#year'],
     [!!(q.story && fears.length && fears.every(x => x.then)), `Run the Q${qi+1} premortem`, fears.length ? `${fears.filter(x => x.then).length} of ${fears.length} fears have an if–then plan` : 'Imagine the quarter failed and write down why', '#quarter'],
     [monthHab.some(h => h.mini), `Pick one habit for ${MONTHS[mi]}`, monthHab.length ? (monthHab.some(h => h.mini) ? esc(monthHab[0].name) : 'Add a mini version for bad days') : 'One habit, at least 30 days', '#month'],
     [reviewDone(K(mon(now))), 'Do this week’s Sunday review', 'Three questions, 15 minutes', '#week']
@@ -1199,7 +1269,7 @@ function vWeek(){
       <div class="card">
         <div class="row"><h3>${isNow ? 'This week’s Sunday review' : 'Review for this week'}</h3><span class="sp"></span>${r.saved ? `<span class="chip">Saved</span>` : ''}</div>
         <p class="mute small" style="margin-top:4px">15 minutes. Write the answers down.</p>
-        <label class="f" for="rv1" style="margin-top:14px">What did I commit to?</label>
+        <div class="rv"><label class="f" for="rv1">What did I commit to?</label>
         <p class="auto">${hs.length ? hs.map(h => { const s = statsIn(h, days[0], b); return `<b>${esc(h.name)}</b>: ${s.full} full, ${s.mini} mini of ${s.days} days`; }).join('<br>') : 'No habits this week.'}</p>
         <textarea id="rv1" data-col="reviews" data-id="${esc(ui.week)}" data-k="committed" rows="2" placeholder="My commitments and how they went">${esc(r.committed || '')}</textarea>
         <label class="f" for="rv2">What did I miss twice?</label>
@@ -1208,7 +1278,7 @@ function vWeek(){
         <label class="f">Why was it off track?</label>
         <div class="cause">${CAUSES.map(c => `<button type="button" data-cause="${esc(c)}" aria-pressed="${(r.causes || []).includes(c)}">${esc(c)}</button>`).join('')}</div>
         <label class="f" for="rv3">What needs to change?</label>
-        <textarea id="rv3" data-col="reviews" data-id="${esc(ui.week)}" data-k="change" rows="3" placeholder="One adjustment for next week">${esc(r.change || '')}</textarea>
+        <textarea id="rv3" data-col="reviews" data-id="${esc(ui.week)}" data-k="change" rows="2" placeholder="One adjustment for next week">${esc(r.change || '')}</textarea></div>
         <p class="mute small" style="margin-top:10px">Fitness, learning and building a business show results late. If you’re on the right path, give it time.</p>
       </div>
       ${past.length ? `<div class="card soft"><h3 style="margin-bottom:10px">Past reviews</h3><div class="past">${past.map(x => `<button type="button" data-goweek="${esc(x.id)}"><b>Week of ${esc(fmt(P(x.id), {day:'numeric', month:'short'}))}</b><span>${esc(x.change || x.committed || x.missed)}</span></button>`).join('')}</div></div>` : ''}
@@ -1267,17 +1337,17 @@ function habitRow(h, m, q){
   const c = col(h.color), tot = goodTotal(h), id = esc(h.id);
   const dec = (h.dec || {})[mk(Y, m)];
   const goals = Object.values(S.goals), fears = q.fears || [];
-  const f = (k, label, ph, hint) => `<label class="f" for="h_${k}_${id}">${label}${hint ? ` <small>${hint}</small>` : ''}</label><input id="h_${k}_${id}" data-col="habits" data-id="${id}" data-k="${k}" value="${esc(h[k] || '')}" placeholder="${esc(ph)}" autocomplete="off" maxlength="160">`;
+  const f = (k, label, ph, hint) => `<div><label class="f" for="h_${k}_${id}">${label}${hint ? ` <small>${hint}</small>` : ''}</label><input id="h_${k}_${id}" data-col="habits" data-id="${id}" data-k="${k}" value="${esc(h[k] || '')}" placeholder="${esc(ph)}" autocomplete="off" maxlength="160"></div>`;
   return `<section class="card" id="hb-${id}">
     <div class="row" style="flex-wrap:nowrap"><span class="dot" style="--c:${c}"></span><h3 style="flex:1">${esc(h.name || 'New habit')}</h3>${h.ex ? '<span class="chip">Example</span>' : ''}<span class="chip">${I.flame.replace('<svg', '<svg width="13" height="13"')} ${streakOf(h)}</span></div>
     <p class="small mute" style="margin-top:6px">${h.mini ? `Mini: ${esc(h.mini)} · ` : ''}${tot} of about 66 days to make it stick</p>
     <div class="prog"><i style="width:${Math.min(100, tot / 66 * 100).toFixed(1)}%"></i></div>
-    ${CLIENT_ID && token ? (() => { const g = (h.gcal || {})[mk(Y, m)]; const r = evRange(h);
-      return g ? `<div class="gc"><span class="chip">${I.check.replace('<svg', '<svg width="13" height="13"')} In Google Calendar${g.time ? ' · ' + esc(g.time) : ''}</span><button class="btn ghost" type="button" data-rmev="${id}">Remove</button></div>`
-        : r.ok ? `<div class="gc"><button class="btn" type="button" data-addev="${id}">Add to Google Calendar</button><span class="mute">a daily reminder for ${MONTHS[m]}</span></div>` : ''; })() : ''}
-    <details class="more" data-sec="h|${id}" ${ui.open.has('h|' + h.id) ? 'open' : ''} style="margin-top:12px"><summary>Edit habit</summary>
-      ${f('name', 'Habit', 'Lights out at 11:30, up at 6:00')}
+    ${CLIENT_ID && token ? (() => { const e = evOf(h, m), g = e && e[1]; const r = evRange(h);
+      return g ? `<div class="gc"><span class="chip">${I.check.replace('<svg', '<svg width="13" height="13"')} In Google Calendar${g.time ? ' · ' + esc(g.time) : ''}${g.days && g.days.length < 7 ? ' · ' + g.days.map(i => DOW[i]).join(', ') : ''}</span><button class="btn ghost" type="button" data-rmev="${id}">Remove</button></div>`
+        : r.ok ? `<div class="gc"><button class="btn" type="button" data-addev="${id}">Add to Google Calendar</button><span class="mute">pick days, time and how long</span></div>` : ''; })() : ''}
+    <details class="more hed" data-sec="h|${id}" ${ui.open.has('h|' + h.id) ? 'open' : ''} style="margin-top:10px"><summary>Edit habit</summary>
       <div class="two">
+        ${f('name', 'Habit', 'Run, read, tidy my room…')}
         ${f('full', 'Full version', 'The whole routine')}
         ${f('mini', 'Mini version', 'The smallest version that still counts', 'for your worst day')}
         ${f('reward', 'Earn it', 'A reward after doing it')}
@@ -1339,12 +1409,12 @@ function vYear(){
   const all = Object.values(S.goals).sort((a, b) => (a.created || 0) - (b.created || 0));
   const fu = all.filter(g => g.funded), off = all.filter(g => !g.funded);
   const n = fu.length;
-  const counter = [...Array(MAXF)].map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+  const counter = [...Array(Math.max(MAXF, n))].map((_, i) => `<i class="${i < n ? (i < MAXF ? 'on' : 'more') : ''}"></i>`).join('');
   const months = MONTHS.map((mn, i) => { const a = `${mk(Y, i)}-01`, b = `${mk(Y, i)}-${pad(daysIn(Y, i))}`; let d = 0, g = 0; Object.values(S.habits).forEach(h => { const r = statsIn(h, a, b); d += r.days; g += r.full + r.mini; }); return [mn.slice(0, 3), d ? g / d : 0, d]; });
   return `
-  <div class="head"><div><h2>Goal cards for 2027</h2><p class="mute">Write a card for every goal. Then do what a company board does: fund only the top 3 to 5. Everything else is off the table.</p></div>
-    <div class="row"><div class="counter" aria-label="${n} of ${MAXF} funded">${counter}</div><span class="small mute">${n} of ${MAXF} funded</span>${all.length ? `<button class="btn ghost" type="button" id="clearGoals">${I.trash}Clear all</button>` : ''}<button class="btn pri" type="button" id="addGoal">${I.plus}New card</button></div></div>
-  ${n > 0 && n < 3 ? `<div class="alert" style="margin-bottom:16px"><p>Fund at least 3 goals. Fewer than that, and the year has too little pull.</p></div>` : ''}
+  <div class="head"><div><h2>Goal cards for 2027</h2><p class="mute">Write a card for every goal, then fund the ones you'll really work on. 3 to 5 is the sweet spot; more is allowed.</p></div>
+    <div class="row"><div class="counter" aria-label="${n} funded">${counter}</div><span class="small mute">${n} funded</span>${all.length ? `<button class="btn ghost" type="button" id="clearGoals">${I.trash}Clear all</button>` : ''}<button class="btn pri" type="button" id="addGoal">${I.plus}New card</button></div></div>
+  ${n > 0 && n < 3 ? `<div class="alert" style="margin-bottom:16px"><p>Fund at least 3 goals. Fewer than that, and the year has too little pull.</p></div>` : n > MAXF ? `<p class="small mute" style="margin:-4px 0 14px">${n} funded. That's fine; just keep the extra ones small, so the big ones get your energy.</p>` : ''}
   ${all.length ? '' : `<div class="empty"><h3>Start with your goal cards</h3><p class="mute">One card per goal: what you want, how hard it is, why you want it and how you hope to feel. Then fund only 3 to 5.</p><div class="row" style="justify-content:center"><button class="btn pri" type="button" id="addGoal2">${I.plus}Write the first card</button><button class="btn" type="button" id="example">Load an example plan</button></div></div>`}
   ${fu.length ? `<div class="cards">${fu.map(gCard).join('')}</div>` : ''}
   ${off.length ? `<h3 style="margin:30px 0 12px">Off the table <span class="mute small" style="font-weight:500">· not funded this year</span></h3><div class="cards">${off.map(gCard).join('')}</div>` : ''}
@@ -1356,10 +1426,18 @@ function gCard(g){
   const src = imgSrc(g), q0 = (g.quotes || [])[0];
   let due = '';
   if (g.due) { const dl = Math.round((P(g.due) - now) / 864e5); due = `<span class="chip ${dl < 0 ? 'impossible' : dl <= 30 ? 'easy' : ''}">${dl > 0 ? `${dl} days left` : dl === 0 ? 'Due today' : 'Past target date'}</span>`; }
-  const bud = g.budget || {}, items = bud.items || [], spent = items.reduce((t, x) => t + (+x.amt || 0), 0), plan = +bud.plan || 0;
+  const bud = g.budget || {}, items = bud.items || [], spent = items.reduce((t, x) => t + (+x.amt || 0), 0), plan = +bud.plan || 0, bmin = +bud.min || 0;
+  const srcs = bud.src || [], have = srcs.reduce((t, x) => t + (+x.amt || 0), 0), need = plan || bmin;
+  const rng = bmin && plan && bmin !== plan ? `${money(bmin, bud.cur)}–${money(plan, bud.cur)}` : plan ? money(plan, bud.cur) : bmin ? `from ${money(bmin, bud.cur)}` : '';
   const sec = (k, sum, body) => `<details class="more" data-sec="${k}|${id}" ${ui.open.has(k + '|' + g.id) ? 'open' : ''}><summary>${sum}</summary>${body}</details>`;
-  const budget = sec('bud', `Budget <span class="mute">${plan ? `${money(spent, bud.cur)} of ${money(plan, bud.cur)}` : spent ? `${money(spent, bud.cur)} spent` : 'none yet'}</span>`,
-    `${plan ? `<div class="budbar"><i class="${spent > plan ? 'over' : ''}" style="width:${Math.min(100, spent / plan * 100).toFixed(1)}%"></i></div>${spent > plan ? `<p class="small" style="color:var(--accent);margin-bottom:6px">${money(spent - plan, bud.cur)} over budget</p>` : `<p class="small mute" style="margin-bottom:6px">${money(plan - spent, bud.cur)} left</p>`}` : `<p class="small mute" style="margin-bottom:6px">Set a planned amount with the edit button.</p>`}
+  const budget = sec('bud', `Budget <span class="mute">${rng || (spent ? `${money(spent, bud.cur)} spent` : 'none yet')}</span>`,
+    `${rng ? `<p class="small" style="margin-bottom:4px">Need <b>${rng}</b></p>` : `<p class="small mute" style="margin-bottom:6px">Set a range with the edit button.</p>`}
+    <p class="small" style="font-weight:600;margin:10px 0 2px">Where the money comes from</p>
+    ${need ? `<div class="budbar"><i class="src" style="width:${Math.min(100, have / need * 100).toFixed(1)}%"></i></div><p class="small mute" style="margin-bottom:4px">${money(have, bud.cur)} of ${money(need, bud.cur)} covered${have < need ? ` · ${money(need - have, bud.cur)} to find` : ' · fully covered'}</p>` : ''}
+    ${srcs.map(x => `<div class="li"><span>${esc(x.t)}</span><b>${money(x.amt, bud.cur)}</b><button class="x" type="button" data-delsrc="${id}|${esc(x.id)}" aria-label="Remove source">${I.x}</button></div>`).join('')}
+    <div class="addgrid"><input id="st_${id}" list="srcList" placeholder="My savings, Dad, scholarship…" maxlength="60" autocomplete="off" aria-label="Money source"><input id="sa_${id}" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount" aria-label="Amount" data-enter="src|${id}"><button class="btn icon" type="button" data-addsrc="${id}" aria-label="Add source">${I.plus}</button></div>
+    <p class="small" style="font-weight:600;margin:14px 0 2px">Spent so far</p>
+    ${need ? `<div class="budbar"><i class="${spent > need ? 'over' : ''}" style="width:${Math.min(100, spent / need * 100).toFixed(1)}%"></i></div>${spent > need ? `<p class="small" style="color:var(--accent);margin-bottom:6px">${money(spent - need, bud.cur)} over budget</p>` : `<p class="small mute" style="margin-bottom:6px">${money(spent, bud.cur)} spent · ${money(need - spent, bud.cur)} left</p>`}` : ''}
     ${items.map(x => `<div class="li"><span>${esc(x.t)}</span><b>${money(x.amt, bud.cur)}</b><button class="x" type="button" data-delbud="${id}|${esc(x.id)}" aria-label="Remove expense">${I.x}</button></div>`).join('')}
     <div class="addgrid"><input id="bt_${id}" placeholder="Expense" maxlength="80" autocomplete="off" aria-label="Expense"><input id="ba_${id}" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount" aria-label="Amount" data-enter="bud|${id}"><button class="btn icon" type="button" data-addbud="${id}" aria-label="Add expense">${I.plus}</button></div>`);
   const quotes = sec('q', `Quotes & sources <span class="mute">${(g.quotes || []).length || ''}</span>`,
@@ -1368,7 +1446,9 @@ function gCard(g){
   const notes = g.notes ? sec('n', 'Notes', `<p class="notes">${esc(g.notes)}</p>`) : '';
   return `<article class="gcard ${g.funded ? '' : 'off'}">
     ${src ? `<div class="cover"><img src="${esc(src)}" alt="" loading="lazy"></div>` : ''}
-    <div class="gtop"><div><div class="row"><span class="chip ${esc(g.level)}">${esc(LV[g.level] || 'Hard')}</span>${due}${g.ex ? '<span class="chip">Example</span>' : ''}</div><h3>${esc(g.what)}</h3></div>${ring(p, c, 60, 6)}</div>
+    <div class="gtop"><div><div class="row"><span class="chip ${esc(g.level)}">${esc(LV[g.level] || 'Hard')}</span>${due}${g.ex ? '<span class="chip">Example</span>' : ''}</div><h3>${esc(g.what)}</h3></div>${ring(p, c, 50, 5)}</div>
+    <div class="gsum">${ms.length ? `<span><b>${ms.filter(m => m.done).length}/${ms.length}</b> milestones</span>` : ''}${rng ? `<span><b>${rng}</b> budget</span>` : ''}${g.why ? `<span>Why: ${esc(g.why.length > 60 ? g.why.slice(0, 58) + '…' : g.why)}</span>` : ''}</div>
+    <details class="more gopen" data-sec="g|${id}" ${ui.open.has('g|' + g.id) ? 'open' : ''}><summary>Open details</summary><div class="gin">
     ${q0 ? `<p class="gq">“${esc(q0.t)}”${q0.by ? ` <small>· ${esc(q0.by)}</small>` : ''}</p>` : ''}
     <dl class="lines" style="margin:0">
       <div><dt>Why</dt><dd class="why">${esc(g.why || '—')}</dd></div>
@@ -1379,6 +1459,7 @@ function gCard(g){
     <div><p class="small mute" style="margin-bottom:4px">Milestones</p><div class="ms">${ms.map(m => `<label class="${m.done ? 'done' : ''}"><input type="checkbox" data-ms="${id}|${esc(m.id)}" ${m.done ? 'checked' : ''}><span>${esc(m.t)}</span><button class="x" type="button" data-delms="${id}|${esc(m.id)}" aria-label="Remove milestone">${I.x}</button></label>`).join('')}</div>
       <div class="addrow" style="margin-top:6px"><input data-addms="${id}" placeholder="Add a milestone and press Enter" maxlength="120" autocomplete="off" aria-label="New milestone"></div></div>
     ${budget}${quotes}${notes}
+    </div></details>
     <div class="gfoot"><button class="btn ${g.funded ? '' : 'pri'}" type="button" data-fund="${id}">${g.funded ? 'Unfund' : 'Fund this goal'}</button><span class="sp"></span><button class="btn icon ghost" type="button" data-editgoal="${id}" aria-label="Edit card">${I.edit}</button><button class="btn icon ghost" type="button" data-delgoal="${id}" aria-label="Delete card">${I.trash}</button></div>
   </article>`;
 }
@@ -1422,7 +1503,7 @@ function lvlNow(){ return (document.querySelector('input[name=lvl]:checked') || 
 function showHint(){ $('#hint').textContent = HINT[lvlNow()]; }
 document.querySelectorAll('input[name=lvl]').forEach(r => r.addEventListener('change', showHint));
 $('#gCur').innerHTML = CURS.map(c => `<option value="${c}">${c}</option>`).join('');
-function readForm(){ return {id: ui.dlg, what: $('#gWhat').value, level: lvlNow(), why: $('#gWhy').value, feel: $('#gFeel').value, color: (document.querySelector('input[name=gcol]:checked') || {}).value, due: $('#gDue').value, bud: $('#gBud').value, cur: $('#gCur').value, notes: $('#gNotes').value, pic: ui.gpic}; }
+function readForm(){ return {id: ui.dlg, what: $('#gWhat').value, level: lvlNow(), why: $('#gWhy').value, feel: $('#gFeel').value, color: (document.querySelector('input[name=gcol]:checked') || {}).value, due: $('#gDue').value, bud: $('#gBud').value, bmin: $('#gBudMin').value, cur: $('#gCur').value, notes: $('#gNotes').value, pic: ui.gpic}; }
 function showPic(pre, o){ const src = imgSrc(o); const im = $('#' + pre + 'PicPrev'); im.hidden = !src; if (src) im.src = src; else im.removeAttribute('src'); $('#' + pre + 'PicDel').hidden = !src; }
 function openGoal(id, draft){
   const g = draft || (id && S.goals[id]) || {};
@@ -1434,8 +1515,8 @@ function openGoal(id, draft){
   const c = g.color || COLORS.find(x => !used.includes(x)) || COLORS[0];
   document.querySelectorAll('input[name=gcol]').forEach(r => r.checked = r.value === c);
   $('#gDue').value = g.due || '';
-  const b = draft ? {plan: draft.bud, cur: draft.cur} : (g.budget || {});
-  $('#gBud').value = b.plan || '';
+  const b = draft ? {plan: draft.bud, min: draft.bmin, cur: draft.cur} : (g.budget || {});
+  $('#gBud').value = b.plan || ''; $('#gBudMin').value = b.min || '';
   $('#gCur').value = CURS.includes(b.cur) ? b.cur : ((Object.values(S.goals).find(x => x.budget && x.budget.cur) || {}).budget || {}).cur || 'EUR';
   $('#gNotes').value = g.notes || '';
   ui.gpic = draft ? (draft.pic || null) : (g.img || g.imgData ? {img: g.img || '', imgData: g.imgData || ''} : null);
@@ -1449,10 +1530,11 @@ $('#goalForm').addEventListener('submit', e => {
   const f = readForm(); if (!f.what.trim()) { $('#gWhat').focus(); return; }
   const old = f.id && S.goals[f.id];
   const core = {what: f.what.trim(), level: f.level, why: f.why, feel: f.feel, color: f.color, due: f.due, notes: f.notes, img: (f.pic && f.pic.img) || '', imgData: (f.pic && f.pic.imgData) || ''};
-  const g = old ? {...clone(old), ...core} : {...core, id: uid(), funded: funded().length < MAXF, ms: [], quotes: [], created: Date.now()};
-  g.budget = {...(g.budget || {items: []}), plan: Math.max(0, +f.bud || 0), cur: f.cur};
+  const g = old ? {...clone(old), ...core} : {...core, id: uid(), funded: true, ms: [], quotes: [], created: Date.now()};
+  let lo = Math.max(0, +f.bmin || 0), hi = Math.max(0, +f.bud || 0); if (lo && hi && lo > hi) [lo, hi] = [hi, lo];
+  g.budget = {...(g.budget || {items: []}), plan: hi, min: lo, cur: f.cur};
   if (old && old.img && old.img !== g.img && assets) assets.delete(old.img).catch(() => {});
-  if (put('goals', g)) { dlg.close(); ui.dlg = null; if (!old) toast(g.funded ? 'Card saved and funded' : 'Card saved. Five goals are already funded.'); if (view !== 'year') go('year'); }
+  if (put('goals', g)) { dlg.close(); ui.dlg = null; if (!old) toast('Card saved and funded'); if (view !== 'year') go('year'); }
 });
 $('#gCancel').addEventListener('click', () => { dlg.close(); ui.dlg = null; });
 $('#gPic').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const r = await pickImage(f, $('#gPicMsg')); if (r) { ui.gpic = r; showPic('g', r); } });
@@ -1502,6 +1584,8 @@ V.addEventListener('click', e => {
   if (t.id === 'writeLetter') { openLetter(); return; }
   if (t.id === 'toggleLetter') { ui.letterOpen = !ui.letterOpen; render(); return; }
   if (d.addbud) { addBud(d.addbud); return; }
+  if (d.addsrc) { addSrc(d.addsrc); return; }
+  if (d.delsrc) { const [gid, iid] = d.delsrc.split('|'); const g = clone(S.goals[gid]); g.budget.src = (g.budget.src || []).filter(x => x.id !== iid); put('goals', g); return; }
   if (d.delbud) { const [gid, iid] = d.delbud.split('|'); const g = clone(S.goals[gid]); g.budget.items = (g.budget.items || []).filter(x => x.id !== iid); put('goals', g); return; }
   if (d.addq) { addQuote(d.addq); return; }
   if (d.delq) { const [gid, qid] = d.delq.split('|'); const g = clone(S.goals[gid]); const old = clone(S.goals[gid]); g.quotes = (g.quotes || []).filter(x => x.id !== qid); put('goals', g); toast('Quote removed', 'Undo', () => put('goals', old)); return; }
@@ -1530,7 +1614,7 @@ V.addEventListener('click', e => {
   if (t.id === 'example') { loadExample(); return; }
   if (d.editgoal) { openGoal(d.editgoal); return; }
   if (d.delgoal) { removeWithUndo('goals', d.delgoal, 'Goal card'); return; }
-  if (d.fund) { const g = clone(S.goals[d.fund]); if (!g.funded && funded().length >= MAXF) { toast('Board rule: fund at most 5. Unfund one first.'); return; } g.funded = !g.funded; put('goals', g); return; }
+  if (d.fund) { const g = clone(S.goals[d.fund]); g.funded = !g.funded; put('goals', g); return; }
   if (d.delms) { const [gid, mid] = d.delms.split('|'); const g = clone(S.goals[gid]); g.ms = (g.ms || []).filter(m => m.id !== mid); put('goals', g); return; }
 });
 V.addEventListener('change', e => {
@@ -1548,17 +1632,25 @@ V.addEventListener('keydown', e => {
   const el = e.target;
   if (el.dataset.addms) { e.preventDefault(); const v = el.value.trim(); if (!v) return; const gid = el.dataset.addms; const g = clone(S.goals[gid]); g.ms = [...(g.ms || []), {id: uid(), t: v, done: false}]; if (put('goals', g, true)) { render(); const n = V.querySelector(`[data-addms="${CSS.escape(gid)}"]`); if (n) n.focus(); } }
   if (el.id === 'fearText') { e.preventDefault(); addFear(); }
-  if (el.dataset.enter) { e.preventDefault(); const [k, gid] = el.dataset.enter.split('|'); k === 'bud' ? addBud(gid) : addQuote(gid); }
+  if (el.dataset.enter) { e.preventDefault(); const [k, gid] = el.dataset.enter.split('|'); k === 'bud' ? addBud(gid) : k === 'src' ? addSrc(gid) : addQuote(gid); }
   if (/^(bt|qt|qb)_/.test(el.id)) { e.preventDefault(); const gid = el.id.slice(3); el.id.startsWith('bt') ? addBud(gid) : addQuote(gid); }
 });
 V.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.sec; if (k) e.target.open ? ui.open.add(k) : ui.open.delete(k); }, true);
 const byId = i => document.getElementById(i);
+function addSrc(gid){
+  const t = byId('st_' + gid), a = byId('sa_' + gid); const amt = parseFloat(a.value);
+  if (!t.value.trim() && !a.value) { t.focus(); return; }
+  if (!(amt >= 0)) { a.focus(); toast('Enter an amount.'); return; }
+  const g = clone(S.goals[gid]); g.budget = g.budget || {items: [], plan: 0, cur: 'EUR'}; g.budget.src = [...(g.budget.src || []), {id: uid(), t: t.value.trim() || 'My savings', amt}];
+  ui.open.add('bud|' + gid); ui.open.add('g|' + gid);
+  if (put('goals', g, true)) { render(); const n = byId('st_' + gid); if (n) n.focus(); }
+}
 function addBud(gid){
   const t = byId('bt_' + gid), a = byId('ba_' + gid); const amt = parseFloat(a.value);
   if (!t.value.trim() && !a.value) { t.focus(); return; }
   if (!(amt >= 0)) { a.focus(); toast('Enter an amount.'); return; }
   const g = clone(S.goals[gid]); g.budget = g.budget || {items: [], plan: 0, cur: 'EUR'}; g.budget.items = [...(g.budget.items || []), {id: uid(), t: t.value.trim() || 'Expense', amt, date: tk}];
-  ui.open.add('bud|' + gid);
+  ui.open.add('bud|' + gid); ui.open.add('g|' + gid);
   if (put('goals', g, true)) { render(); const n = byId('bt_' + gid); if (n) n.focus(); }
 }
 function addQuote(gid){

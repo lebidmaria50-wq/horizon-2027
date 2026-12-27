@@ -537,20 +537,13 @@ details.more summary .mute{font-weight:500}
 .spinbtn{border:0;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;color:#14213d;background:linear-gradient(90deg,#cfe3ff,#fff1a6)}
 .spind form{text-align:center}.spint{font-size:24px;font-weight:800;min-height:70px;display:grid;place-items:center;padding:10px;transition:transform .2s}
 .spint.win{animation:pop .5s var(--ease);background:linear-gradient(90deg,#0057b7,#2f7de1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.storyb{margin-left:auto}
-dialog.story{width:min(400px,calc(100% - 24px));height:min(640px,calc(100vh - 40px));border-radius:26px;overflow:hidden;color:#fff;background:#0b2b55;user-select:none;cursor:pointer}
-.sbars{position:absolute;top:12px;left:14px;right:44px;display:flex;gap:4px;z-index:2}
-.sbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
-.sbars i.done{background:#fff}.sbars i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:sbar 5s linear forwards}
-@keyframes sbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.sx{position:absolute;top:4px;right:8px;z-index:3;border:0;background:none;color:#fff;font-size:26px;width:36px;height:36px;cursor:pointer}
-.sslide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:44px 28px 28px;text-align:center;animation:pop .35s var(--ease)}
-.sslide.g0{background:linear-gradient(160deg,#0057b7,#0b9467)}.sslide.g1{background:linear-gradient(160deg,#e8582a,#d99a00)}.sslide.g2{background:linear-gradient(160deg,#1f63e6,#7c3aed)}.sslide.g3{background:linear-gradient(160deg,#0b9467,#0ea5e9)}.sslide.g4{background:linear-gradient(180deg,#0057b7 50%,#ffd700 50%)}
-.sk{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.sbig{font-size:72px;font-weight:800;line-height:1}.sm{font-size:18px;line-height:1.45}
-.sslide.g4 .sm{color:#14213d;font-weight:600}.sslide.g4 .btn{background:#fff;color:#0057b7;border:0}
-.scol{display:grid;gap:6px;width:100%}.scol.n2,.scol.n4{grid-template-columns:1fr 1fr}.scol.n3{grid-template-columns:1fr 1fr}.scol.n3 img:first-child{grid-column:1/-1}
-.scol img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}.scol.n1 img{aspect-ratio:4/5}
+.wcol{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.wcol figure{margin:0;position:relative}.wcol img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
+.wcol figure:first-child{grid-column:span 2;grid-row:span 2}
+.wcol.n1{grid-template-columns:1fr}.wcol.n1 figure:first-child{grid-column:auto;grid-row:auto}.wcol.n1 img{aspect-ratio:16/10}
+.wcol.n2{grid-template-columns:1fr 1fr}.wcol.n2 figure:first-child{grid-column:auto;grid-row:auto}
+.wcol.n3{grid-template-columns:2fr 1fr}.wcol.n3 figure:first-child{grid-column:auto}
+.wcol figcaption{position:absolute;left:8px;bottom:6px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .give .kpi b{font-size:18px}
 .gbars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:60px;margin-top:14px;align-items:end}
 .gbars div{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center}.gbars i{align-self:end;display:block;min-height:2px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#0057b7,#ffd700)}
@@ -601,7 +594,7 @@ dialog.story{width:min(400px,calc(100% - 24px));height:min(640px,calc(100vh - 40
     <button class="btn ghost" id="dlBk" type="button">Download backup</button>
     <button class="btn ghost" id="copyBk" type="button">Copy backup</button>
     <button class="btn ghost" id="restoreBk" type="button">Restore from backup</button>
-    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · motivation pack</span>
+    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · week collage</span>
   </div>
 </footer>
 
@@ -661,7 +654,6 @@ dialog.story{width:min(400px,calc(100% - 24px));height:min(640px,calc(100vh - 40
 <dialog id="meDlg" aria-labelledby="meTitle"><form method="dialog"><h2 id="meTitle">Your progress</h2><div id="meBody"></div><div class="dfoot"><button class="btn pri" type="submit">Close</button></div></form></dialog>
 <dialog id="spinDlg" class="spind" aria-label="Bonus reward"><form method="dialog"><p class="small mute" id="spinHd">Spinning…</p><div id="spinTxt" class="spint" aria-live="polite"></div><div class="dfoot"><button class="btn pri" id="spinOk" type="submit" hidden>Enjoy it! 🎉</button></div></form></dialog>
 <dialog id="phDlg" class="phd" aria-label="Proof photo"><form method="dialog"><img id="phImg" alt="Proof photo"><div class="dfoot"><button class="btn pri" type="submit">Close</button></div></form></dialog>
-<dialog id="storyDlg" class="story" aria-label="Your week story"><div class="sbars" id="sBars"></div><div class="sslide" id="sSlide"></div><button class="sx" type="button" id="sClose" aria-label="Close story">×</button></dialog>
 <dialog id="letterDlg" aria-labelledby="lTitle">
   <form id="letterForm" method="dialog">
     <h2 id="lTitle">A letter to your future self</h2>
@@ -1220,41 +1212,34 @@ async function addPhoto(k, f){
   } catch(e){ console.error(e); toast('Couldn’t add that photo. Try a JPEG or PNG.'); }
 }
 
-/* ---------- week story ---------- */
-let SS = null;
-function showSlide(i){
-  if (!SS) return; clearTimeout(SS.t);
-  if (i >= SS.s.length) { $('#storyDlg').close(); return; }
-  SS.i = Math.max(0, i);
-  const sl = $('#sSlide'); sl.innerHTML = SS.s[SS.i]; sl.className = 'sslide g' + SS.i;
-  $('#sBars').innerHTML = SS.s.map((_, j) => `<i class="${j < SS.i ? 'done' : j === SS.i ? 'on' : ''}"></i>`).join('');
-  if (SS.i < SS.s.length - 1) SS.t = setTimeout(() => showSlide(SS.i + 1), 5000);
+/* ---------- week collage ---------- */
+function weekPhotos(wk){ const a = P(wk); return [...Array(7)].map((_, i) => K(add(a, i))).map(k => ({k, src: imgSrc({imgData: (S.days[k] || {}).photo})})).filter(x => x.src); }
+const wkLabel = wk => `${fmt(P(wk), {day:'numeric', month:'short'})} – ${fmt(add(P(wk), 6), {day:'numeric', month:'short'})}`;
+function collageCard(wk){
+  const ps = weekPhotos(wk); if (!ps.length) return '';
+  return `<div class="card wcolc"><div class="row"><h3>📸 Week in photos</h3><span class="sp"></span><span class="small mute">${esc(wkLabel(wk))} · ${ps.length} of 7 days</span><button class="btn sm" type="button" data-colsave="${esc(wk)}">Save image</button></div>
+    <div class="wcol n${ps.length}">${ps.map(x => `<figure><img src="${esc(x.src)}" alt="Proof photo, ${esc(fmt(P(x.k), {weekday:'long'}))}" data-phview="${x.k}"><figcaption>${esc(fmt(P(x.k), {weekday:'short'}))}</figcaption></figure>`).join('')}</div></div>`;
 }
-function story(wk){
-  const a = P(wk), days = [...Array(7)].map((_, i) => K(add(a, i))), b = days[6], end = b < tk ? b : tk;
-  const hs = Object.values(S.habits).filter(h => h && (h.name || '').trim() && days.some(k => active(h, k)));
-  let full = 0, mini = 0, miss = 0, dd = 0; hs.forEach(h => { const r = statsIn(h, days[0], end); full += r.full; mini += r.mini; miss += r.miss; dd += r.days; });
-  const pct = dd ? Math.round((full + mini) / dd * 100) : 0;
-  const top = hs.map(h => ({h, n: days.filter(k => k <= end && good(st(h, k))).length})).sort((x, y) => y.n - x.n)[0];
-  const bs = hs.map(h => ({h, n: bestIn(h, days[0], end)})).sort((x, y) => y.n - x.n)[0];
-  const tasks = days.reduce((t, k) => t + ((S.days[k] || {}).items || []).filter(x => x.done).length, 0);
-  const photos = days.map(k => (S.days[k] || {}).photo).filter(x => imgSrc({imgData: x}));
-  const xp = xpIn(days[0], end), L = lvl(xpIn());
-  const label = `${fmt(a, {day:'numeric', month:'short'})} – ${fmt(P(b), {day:'numeric', month:'short'})}`;
-  SS = {i: 0, s: [
-    `<p class="sk">Your week · ${esc(label)}</p><div class="sbig">${pct}%</div><p class="sm">of habit days kept<br>${full} full · ${mini} mini${miss ? ` · ${miss} missed` : ''}</p>`,
-    bs && bs.n ? `<p class="sk">Best streak</p><div class="sbig">🔥 ${bs.n}</div><p class="sm">${bs.n === 1 ? 'day' : 'days in a row'} of <b>${esc(bs.h.name)}</b></p>` : `<p class="sk">Fresh start</p><div class="sbig">🌱</div><p class="sm">No streak this week.<br>Next week: never miss twice.</p>`,
-    `<p class="sk">Biggest win</p><div class="sbig">${top && top.n ? '🏆' : '✨'}</div><p class="sm">${top && top.n ? `<b>${esc(top.h.name)}</b>: ${top.n} of 7 days` : 'You showed up to look at your week. That counts.'}${tasks ? `<br>${tasks} task${tasks > 1 ? 's' : ''} done` : ''}</p>`,
-    photos.length ? `<p class="sk">Your week in photos</p><div class="scol n${Math.min(photos.length, 4)}">${photos.slice(0, 4).map(x => `<img src="${esc(x)}" alt="">`).join('')}</div><p class="sm">+${xp} XP this week</p>` : `<p class="sk">Growing</p><div class="sbig">${L.e}</div><p class="sm">+${xp} XP this week<br>Level: <b>${esc(L.n)}</b></p>`,
-    `<p class="sk">Next week</p><div class="sbig">💙💛</div><p class="sm">Keep going, strong as Ukraine.<br>One small step a day.</p><a class="btn" href="#week" data-storyend>Do the weekly review</a>`
-  ]};
-  $('#storyDlg').showModal(); showSlide(0);
+async function saveCollage(wk){
+  const ps = weekPhotos(wk); if (!ps.length) return;
+  const W = 1080, cols = ps.length === 1 ? 1 : ps.length <= 4 ? 2 : 3, rows = Math.ceil(ps.length / cols), g = 8, cell = (W - g * (cols + 1)) / cols, top = 150;
+  const c = document.createElement('canvas'); c.width = W; c.height = top + rows * (cell + g) + 70;
+  const x = c.getContext('2d');
+  const bg = x.createLinearGradient(0, 0, 0, c.height); bg.addColorStop(0, '#0057b7'); bg.addColorStop(1, '#0b3d82'); x.fillStyle = bg; x.fillRect(0, 0, W, c.height);
+  x.fillStyle = '#fff'; x.font = '700 54px system-ui,-apple-system,sans-serif'; x.textBaseline = 'middle'; x.fillText('My week in photos', 40, 62);
+  x.font = '500 32px system-ui,-apple-system,sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(wkLabel(wk), 40, 116);
+  const imgs = await Promise.all(ps.map(p => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = p.src; })));
+  imgs.forEach((im, i) => {
+    const cx = g + (i % cols) * (cell + g), cy = top + Math.floor(i / cols) * (cell + g);
+    x.save(); x.beginPath(); if (x.roundRect) x.roundRect(cx, cy, cell, cell, 22); else x.rect(cx, cy, cell, cell); x.clip();
+    if (im) { const k = Math.max(cell / im.width, cell / im.height), w = im.width * k, h = im.height * k; x.drawImage(im, cx + (cell - w) / 2, cy + (cell - h) / 2, w, h); }
+    x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(cx, cy + cell - 52, cell, 52); x.fillStyle = '#fff'; x.font = '600 28px system-ui,sans-serif'; x.fillText(fmt(P(ps[i].k), {weekday:'long'}), cx + 18, cy + cell - 26);
+    x.restore();
+  });
+  x.fillStyle = '#ffd700'; x.font = '600 30px system-ui,sans-serif'; x.fillText('Keep going, strong as Ukraine  💙💛', 40, c.height - 38);
+  const a = document.createElement('a'); a.download = `week-${wk}.jpg`; a.href = c.toDataURL('image/jpeg', .9); document.body.append(a); a.click(); a.remove();
+  toast('Collage saved to your Downloads 📸');
 }
-$('#storyDlg').addEventListener('click', e => {
-  if (e.target.closest('#sClose') || e.target.closest('[data-storyend]')) { $('#storyDlg').close(); return; }
-  const r = $('#storyDlg').getBoundingClientRect(); showSlide(SS.i + (e.clientX < r.left + r.width / 3 ? -1 : 1));
-});
-$('#storyDlg').addEventListener('close', () => { if (SS) clearTimeout(SS.t); });
 
 /* ---------- giving ---------- */
 const giveDoc = () => S.settings.give || {id:'give', list: []};
@@ -1546,7 +1531,7 @@ function vToday(){
   const qi = inYear ? qOf(now.getMonth()) : 0, mi = ui.month;
   const banners = [];
   if (before) banners.push(`<div class="alert"><p><b>2027 starts in ${Math.round((new Date(Y,0,1) - now) / 864e5)} days.</b> Use the checklist to decide everything now, so day one is already planned.</p></div>`);
-  if (now.getDay() === 0 && !reviewDone(K(mon(now)))) banners.push(`<div class="alert"><p><b>It’s Sunday.</b> Take 15 minutes for your weekly review: what you committed to, what you missed twice, what needs to change.</p><div class="row" style="gap:8px"><button class="btn" type="button" data-story="${K(mon(now))}">▶ Week story</button><a class="btn blue" href="#week">Start review</a></div></div>`);
+  if (now.getDay() === 0 && !reviewDone(K(mon(now)))) banners.push(`<div class="alert"><p><b>It’s Sunday.</b> Take 15 minutes for your weekly review: what you committed to, what you missed twice, what needs to change.</p><a class="btn blue" href="#week">Start review</a></div>`);
   const cards = hs.length ? '' : upcoming();
   return `
   <div class="dayhead">
@@ -1554,7 +1539,7 @@ function vToday(){
     <button class="toggle" type="button" id="rough" aria-pressed="${rough}"><span class="sw"></span>Rough day: shrink, don’t skip</button>
   </div>
   <div class="grid">
-    <div class="stack"><div class="card">${planList(tk, "Today's plan")}</div>${banners.join('')}${roughHint(rough)}${rough ? `<div class="alert"><p><b>Mini versions only today.</b> On a bad day, cheap dopamine wins. Do the small version you defined while rested, and keep scrolling out of reach.</p></div>` : ''}${cards}
+    <div class="stack"><div class="card">${planList(tk, "Today's plan")}</div>${now.getDay() === 0 ? collageCard(K(mon(now))) : ''}${banners.join('')}${roughHint(rough)}${rough ? `<div class="alert"><p><b>Mini versions only today.</b> On a bad day, cheap dopamine wins. Do the small version you defined while rested, and keep scrolling out of reach.</p></div>` : ''}${cards}
       <div class="card"><div class="row"><h3>Plan checklist</h3><span class="sp"></span><span class="chip">${esc(before ? 'Before 2027' : MONTHS[mi])}</span></div><div style="margin-top:8px">${checklist(qi, mi)}</div></div>
       <div class="card"><div class="row"><h3>Funded goals</h3><span class="sp"></span><a class="btn ghost" href="#year">All cards</a></div><div style="margin-top:6px">${goalList()}</div></div>
     </div>
@@ -1686,9 +1671,9 @@ function vWeek(){
   const past = Object.values(S.reviews).filter(x => x.id !== ui.week && (x.committed || x.change || x.missed)).sort((x, y) => x.id < y.id ? 1 : -1).slice(0, 8);
   return `
   <div class="head"><div><h2>Weekly review</h2><p class="mute">A habit doesn’t die on the day you miss. It dies the day after. Tap a day to cycle full, mini, missed.</p></div>
-    <button class="btn storyb" type="button" data-story="${esc(ui.week)}">▶ Week story</button>
     <div class="wnav" style="min-width:min(100%,320px)"><button class="btn icon" type="button" data-wk="-1" aria-label="Previous week">${I.left}</button><b>${esc(label)}</b><button class="btn icon" type="button" data-wk="1" aria-label="Next week">${I.right}</button></div></div>
   <div class="stack">
+  ${collageCard(ui.week)}
       <div class="kpis" style="margin:0"><div class="kpi g"><b>${tot.full}</b><span>full days</span></div><div class="kpi b"><b>${tot.mini}</b><span>mini days</span></div><div class="kpi o"><b>${tot.miss}</b><span>missed</span></div><div class="kpi ${twice.length ? 'o' : 'g'}"><b>${twice.length}</b><span>missed twice</span></div></div>
       <div class="card">${rows}<div class="legend"><span><i class="full"></i>Full</span><span><i style="background:var(--blue)"></i>Mini</span><span><i style="background:var(--accent)"></i>Missed</span><span><i style="box-shadow:inset 0 0 0 2px var(--accent)"></i>Not logged</span><span><i style="box-shadow:0 0 0 2px var(--accent)"></i>Missed twice in a row</span></div></div>
       <div class="card">
@@ -2086,8 +2071,8 @@ V.addEventListener('click', e => {
     h.water = {...(h.water || {}), [k]: nn}; h.log = {...(h.log || {})};
     if (nn >= 6) h.log[k] = 'full'; else if (was === 'full') delete h.log[k];
     put('habits', h); if (nn >= 6 && !good(was)) maybeCelebrate(id, k, 'full'); else if (nn === 3 && cur < 3) toast('Halfway there 💧 750 ml'); return; }
-  if (d.story) { story(d.story); return; }
   if (t.id === 'spinBtn') { spin(tk); return; }
+  if (d.colsave) { saveCollage(d.colsave); return; }
   if (t.id === 'nextSong') { ui.song = (ui.song || 0) + 1; render(); return; }
   if (t.id === 'songMode') { const cur = (V.querySelector('#songMode').textContent || '').includes('calm') ? 'calm' : 'up'; ui.songMode = cur === 'calm' ? 'up' : 'calm'; ui.song = 0; render(); return; }
   if (d.phdel) { const x = dayDoc(d.phdel), old = x.photo; delete x.photo; put('days', x); toast('Photo removed.', 'Undo', () => { const y = dayDoc(d.phdel); y.photo = old; put('days', y); }); return; }

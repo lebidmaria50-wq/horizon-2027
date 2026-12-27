@@ -396,7 +396,15 @@ footer .btn{min-height:40px;font-size:14px}
 .hseg{display:flex;gap:2px;flex:none}
 .hmini{color:var(--blue);font-weight:600}
 .hsub{display:block;font-size:12px;color:var(--mute);margin-top:1px}
-.hsub .earned{color:var(--green);font-weight:600}.hsub .warn{color:var(--accent);font-weight:600}
+.hsub .earned{color:var(--green);font-weight:600}
+.rwbtn{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.rwbtn.earned{color:var(--green);font-weight:600}
+.rwbtn:hover{color:var(--ink);text-decoration:underline}
+.rwpen svg{width:11px;height:11px;vertical-align:-1px;opacity:.5}
+.agrow:has(.rwed){flex-wrap:wrap}
+.rwed{order:9;flex:1 1 100%;display:flex;gap:6px;padding:2px 0 6px 46px}
+.rwed .msin{flex:1;min-width:0}
+@media(max-width:600px){.rwed{padding-left:0}}.hsub .warn{color:var(--accent);font-weight:600}
 @media(max-width:600px){.hpl .agt .mute{display:none}.hpl .agt .hmini{display:block}.agrow:has(.hseg){flex-wrap:wrap;row-gap:0}.agrow .hpl{flex:1 1 100%}.agrow .hseg{margin:-4px 0 4px 46px}}
 .hseg button{border:0;background:none;color:var(--mute);font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;cursor:pointer;min-height:0}
 .hseg button:hover{background:var(--soft);color:var(--ink)}
@@ -539,7 +547,7 @@ details.more summary .mute{font-weight:500}
     <button class="btn ghost" id="dlBk" type="button">Download backup</button>
     <button class="btn ghost" id="copyBk" type="button">Copy backup</button>
     <button class="btn ghost" id="restoreBk" type="button">Restore from backup</button>
-    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · drag, blur, daily video</span>
+    <span class="small mute" style="flex-basis:100%;text-align:right">Version 27 Dec · edit rewards</span>
   </div>
 </footer>
 
@@ -571,7 +579,8 @@ details.more summary .mute{font-weight:500}
       <div><label class="f" for="gBud">Budget to <small>highest</small></label><input id="gBud" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 600"></div>
     </div>
     <p class="small mute" style="margin-top:6px">Add where the money comes from (savings, family, scholarship) on the card, under Budget.</p>
-    <datalist id="srcList"><option value="My savings"><option value="Salary"><option value="Side job"><option value="Dad"><option value="Mom"><option value="Family"><option value="Scholarship"><option value="Gift"><option value="Loan"></datalist>
+    <datalist id="rwList"><option value="1 episode of a series"><option value="Favourite snack"><option value="Hot shower or bath"><option value="Coffee at my favourite café"><option value="15 min guilt-free scrolling"><option value="Walk with my favourite music"><option value="Call a friend"><option value="A small treat (up to €5)"><option value="Face mask and self-care"><option value="A chapter of a novel"><option value="Cross it off and feel proud"></datalist>
+<datalist id="srcList"><option value="My savings"><option value="Salary"><option value="Side job"><option value="Dad"><option value="Mom"><option value="Family"><option value="Scholarship"><option value="Gift"><option value="Loan"></datalist>
     <label class="f" for="gNotes">Notes</label>
     <textarea id="gNotes" rows="3" maxlength="3000" placeholder="Anything you want to remember about this goal"></textarea>
     <div class="dfoot">
@@ -1522,8 +1531,9 @@ function dayExtras(k){
   for (const h of hs) {
     const auto = me().autoCal && calOn() && !h.calOff, timed = okT(h.calTime) || auto;
     const s0 = st(h, k), fut = k > tk, sn = k === tk ? streakOf(h) : 0, m1 = k === tk && !good(s0) && missed(h, K(add(P(k), -1)));
-    const sub = [sn ? `🔥 ${sn}-day streak` : '', m1 ? `<span class="warn">Missed yesterday: don’t miss twice</span>` : '', h.reward ? (good(s0) ? `<span class="earned">Earned: ${esc(h.reward)}</span>` : `🎁 Earn: ${esc(h.reward)}`) : ''].filter(Boolean).join(' · ');
-    const html = `<label class="hpl"><input type="checkbox" data-hpl="${esc(h.id)}|${k}" ${good(s0) ? 'checked' : ''} ${fut ? 'disabled' : ''} aria-label="${esc(h.name)} done"><span class="dot" style="--c:${col(h.color)}"></span><span class="agt">${esc(h.name)}${(s0 === 'mini' || (k === tk && isRough())) && h.mini ? ` <span class="small hmini">· mini${s0 === 'mini' ? '' : ' today'}: ${esc(h.mini)}</span>` : (h.full ? ` <span class="mute small">· ${esc(h.full)}</span>` : '')}${sub ? `<span class="hsub">${sub}</span>` : ''}</span></label>${fut ? '<span class="agk">habit</span>' : `<span class="hseg"><button type="button" data-setday="${esc(h.id)}|${k}|mini" aria-pressed="${s0 === 'mini'}" class="mi" title="${esc(h.mini ? 'Mini: ' + h.mini : 'Mini version')}" aria-label="Mini: ${esc(h.mini || 'small version')}">mini</button><button type="button" data-setday="${esc(h.id)}|${k}|miss" aria-pressed="${s0 === 'miss'}" class="ms">missed</button></span>`}`;
+    const sub = [sn ? `🔥 ${sn}-day streak` : '', m1 ? `<span class="warn">Missed yesterday: don’t miss twice</span>` : '', ui.rwEdit === h.id ? '' : `<button type="button" class="rwbtn ${good(s0) && h.reward ? 'earned' : ''}" data-rwed="${esc(h.id)}" title="Change the reward">${h.reward ? (good(s0) ? `Earned: ${esc(h.reward)}` : `🎁 Earn: ${esc(h.reward)}`) : '🎁 Add a reward'} <span class="rwpen">${I.edit}</span></button>`].filter(Boolean).join(' · ');
+    const rwEd = ui.rwEdit === h.id ? `<div class="rwed"><input class="msin" data-rwin="${esc(h.id)}" value="${esc(h.reward || '')}" list="rwList" maxlength="120" placeholder="Pick or type a reward" autocomplete="off" aria-label="Reward for ${esc(h.name)}"><button type="button" class="btn sm pri" data-rwsave="${esc(h.id)}">Save</button></div>` : '';
+    const html = `<label class="hpl"><input type="checkbox" data-hpl="${esc(h.id)}|${k}" ${good(s0) ? 'checked' : ''} ${fut ? 'disabled' : ''} aria-label="${esc(h.name)} done"><span class="dot" style="--c:${col(h.color)}"></span><span class="agt">${esc(h.name)}${(s0 === 'mini' || (k === tk && isRough())) && h.mini ? ` <span class="small hmini">· mini${s0 === 'mini' ? '' : ' today'}: ${esc(h.mini)}</span>` : (h.full ? ` <span class="mute small">· ${esc(h.full)}</span>` : '')}${sub ? `<span class="hsub">${sub}</span>` : ''}</span></label>${rwEd}${fut ? '<span class="agk">habit</span>' : `<span class="hseg"><button type="button" data-setday="${esc(h.id)}|${k}|mini" aria-pressed="${s0 === 'mini'}" class="mi" title="${esc(h.mini ? 'Mini: ' + h.mini : 'Mini version')}" aria-label="Mini: ${esc(h.mini || 'small version')}">mini</button><button type="button" data-setday="${esc(h.id)}|${k}|miss" aria-pressed="${s0 === 'miss'}" class="ms">missed</button></span>`}`;
     if (timed) out.rows.push({time: okT(h.calTime) ? h.calTime : '20:00', html}); else out.hab.push(html);
     shown.add('Habit: ' + h.name.trim());
   }
@@ -1742,6 +1752,11 @@ function toast(msg, btn, cb){
   $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), btn ? 6000 : 3000);
 }
 $('#toastBtn').addEventListener('click', () => { if (tcb) tcb(); tcb = null; $('#toast').classList.remove('on'); });
+function saveRw(id, keep){
+  if (ui.rwEdit !== id) return; const el = V.querySelector(`[data-rwin="${CSS.escape(id)}"]`); ui.rwEdit = null;
+  if (keep && el && S.habits[id]) { const v = el.value.trim(); if (v !== (S.habits[id].reward || '')) { const h = clone(S.habits[id]); h.reward = v; put('habits', h, true); toast(v ? `New reward: ${v}` : 'Reward removed'); } }
+  render();
+}
 function gMove(gid, dir){
   const g0 = S.goals[gid]; if (!g0) return;
   const grp = Object.values(S.goals).filter(x => !!x.funded === !!g0.funded).sort(gSort); const i = grp.findIndex(x => x.id === gid), j = i + dir; if (i < 0 || j < 0 || j >= grp.length) return;
@@ -1824,6 +1839,8 @@ const V = $('#view');
 V.addEventListener('click', e => {
   const t = e.target.closest('button,a[data-jump]'); if (!t) return;
   const d = t.dataset;
+  if (d.rwed) { ui.rwEdit = d.rwed; render(); const el = V.querySelector(`[data-rwin="${CSS.escape(d.rwed)}"]`); if (el) { el.focus(); el.select(); } return; }
+  if (d.rwsave) { saveRw(d.rwsave, true); return; }
   if (t.id === 'nextVid') { ui.vid = (ui.vid || 0) + 1; render(); return; }
   if (t.id === 'autoCal') {
     if (me().autoCal && calOn()) { put('settings', {...clone(me()), id:'me', autoCal:false}); toast('Auto-add is off. Events already in your calendar stay there.'); return; }
@@ -1956,6 +1973,8 @@ function gDrop(){
 V.addEventListener('pointerup', gDrop); V.addEventListener('pointercancel', gDrop);
 V.addEventListener('keydown', e => { const hd = e.target.closest && e.target.closest('[data-gdrag]'); if (!hd) return;
   const dir = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : 0; if (dir) { e.preventDefault(); gMove(hd.dataset.gdrag, dir); } });
+V.addEventListener('focusout', e => { const rw = e.target.dataset && e.target.dataset.rwin; if (rw && !(e.relatedTarget && e.relatedTarget.dataset && e.relatedTarget.dataset.rwsave === rw)) setTimeout(() => saveRw(rw, true), 0); });
+V.addEventListener('keydown', e => { const rw = e.target.dataset && e.target.dataset.rwin; if (rw && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); saveRw(rw, e.key === 'Enter'); } });
 V.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.msedit) saveMs(e.target, true); const pr = e.target.closest && e.target.closest('[data-plrow]'); if (pr && !(e.relatedTarget && pr.contains(e.relatedTarget))) savePl(pr.dataset.plrow, true); });
 V.addEventListener('paste', e => {
   const el = e.target; if (!el.dataset || !(el.dataset.addms || el.dataset.addpl)) return;
